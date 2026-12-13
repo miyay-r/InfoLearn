@@ -1,0 +1,6 @@
+{
+  "name": "InfoLearn",
+  "description": "Platform Belajar Informatika & Repositori Literasi Cerdas dengan asisten Smart Tutor AI interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
