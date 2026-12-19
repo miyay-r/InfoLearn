@@ -55,3 +55,250 @@ input[type='range'].infolearn-range::-moz-range-thumb {
   box-shadow: 0 1px 3px rgba(37, 99, 235, 0.45);
   cursor: pointer;
 }
+
+/* InfoLearn animated hero robot mascot */
+@keyframes robot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes robot-shadow {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(0.84) scaleY(0.88);
+    opacity: 0.16;
+  }
+}
+
+@keyframes robot-blink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes robot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-18deg);
+  }
+  40% {
+    transform: rotate(4deg);
+  }
+  60% {
+    transform: rotate(-18deg);
+  }
+  80% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes robot-left-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes robot-antenna-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes robot-bubble-left {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes robot-bubble-right {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes robot-cheer-hop {
+  0% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  25% {
+    transform: translateY(3px) scale(1.04, 0.95);
+  }
+  55% {
+    transform: translateY(-16px) scale(0.97, 1.04);
+  }
+  80% {
+    transform: translateY(-4px) scale(1.01, 0.99);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+@keyframes robot-sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(6px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.1) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85) translateY(-14px);
+  }
+}
+
+.robot-body-float {
+  animation: robot-float 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.robot-head-tilt {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.robot-mascot-trigger:hover .robot-head-tilt,
+.robot-mascot-trigger:focus-visible .robot-head-tilt {
+  transform: rotate(-4deg) translateY(-1px);
+}
+
+.robot-shadow-pulse {
+  animation: robot-shadow 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-eye-blink {
+  animation: robot-blink 5.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-arm-right {
+  animation: robot-wave 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 35% 18%;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.robot-mascot-trigger:hover .robot-arm-right,
+.robot-mascot-trigger:focus-visible .robot-arm-right {
+  animation-duration: 1.05s;
+}
+
+.robot-arm-left {
+  animation: robot-left-arm 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 65% 18%;
+}
+
+.robot-antenna-tip {
+  animation: robot-antenna-glow 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-bubble-left {
+  animation: robot-bubble-left 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-bubble-right {
+  animation: robot-bubble-right 4.6s ease-in-out -2.1s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-cheer-wrap {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.robot-mascot-trigger.is-excited .robot-cheer-wrap {
+  animation: robot-cheer-hop 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.robot-mascot-trigger.is-excited .robot-arm-right {
+  animation-duration: 0.65s;
+}
+
+.robot-mascot-trigger.is-excited .robot-sparkle {
+  animation: robot-sparkle-pop 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.robot-glow {
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.85;
+}
+
+.robot-mascot-trigger:hover .robot-glow,
+.robot-mascot-trigger:focus-visible .robot-glow,
+.robot-mascot-trigger.is-excited .robot-glow {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-body-float,
+  .robot-shadow-pulse,
+  .robot-eye-blink,
+  .robot-arm-right,
+  .robot-arm-left,
+  .robot-antenna-tip,
+  .robot-bubble-left,
+  .robot-bubble-right,
+  .robot-mascot-trigger.is-excited .robot-cheer-wrap,
+  .robot-mascot-trigger.is-excited .robot-sparkle {
+    animation: none !important;
+  }
+
+  .robot-head-tilt,
+  .robot-glow {
+    transition: none !important;
+  }
+}
+
