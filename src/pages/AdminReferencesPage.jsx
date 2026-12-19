@@ -10,14 +10,9 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { AdminReferenceItem } from '../types/infolearn';
 import { INITIAL_ADMIN_REFERENCES } from '../data/mockAdminData';
 
-interface AdminReferencesPageProps {
-  globalSearch: string;
-}
-
-function getRefBadgeStyle(format: AdminReferenceItem['format']) {
+function getRefBadgeStyle(format) {
   switch (format) {
     case 'BUKU':
       return 'bg-blue-50 text-[#2563EB] border border-blue-200';
@@ -25,15 +20,13 @@ function getRefBadgeStyle(format: AdminReferenceItem['format']) {
       return 'bg-emerald-50 text-[#10B981] border border-emerald-200';
     case 'KARYA ILMIAH':
       return 'bg-amber-50 text-[#D97706] border border-amber-200';
+    default:
+      return 'bg-slate-50 text-slate-700 border border-slate-200';
   }
 }
 
-export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
-  globalSearch,
-}) => {
-  const [references, setReferences] = useState<AdminReferenceItem[]>(
-    INITIAL_ADMIN_REFERENCES
-  );
+export const AdminReferencesPage = ({ globalSearch }) => {
+  const [references, setReferences] = useState(INITIAL_ADMIN_REFERENCES);
   const [searchText, setSearchText] = useState('');
   const [formatFilter, setFormatFilter] = useState('Semua');
   const [categoryFilter, setCategoryFilter] = useState('Semua');
@@ -42,16 +35,16 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
   // Form drawer state (docked on xl+, modal/drawer on < xl)
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState(null);
 
   const [formTitle, setFormTitle] = useState('');
-  const [formFormat, setFormFormat] = useState<AdminReferenceItem['format']>('BUKU');
+  const [formFormat, setFormFormat] = useState('BUKU');
   const [formCategory, setFormCategory] = useState('Basis Data');
   const [formAuthor, setFormAuthor] = useState('');
   const [formYear, setFormYear] = useState('2024');
   const [formAbstract, setFormAbstract] = useState('');
   const [formTags, setFormTags] = useState('#BasisData, #Normalisasi, #SQL, #RDBMS');
-  const [previewItem, setPreviewItem] = useState<AdminReferenceItem | null>(null);
+  const [previewItem, setPreviewItem] = useState(null);
 
   const combinedSearch = (searchText || globalSearch).trim().toLowerCase();
 
@@ -84,7 +77,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
     setMobileModalOpen(true);
   };
 
-  const openEditForm = (item: AdminReferenceItem) => {
+  const openEditForm = (item) => {
     setEditingId(item.id);
     setFormTitle(item.title);
     setFormFormat(item.format);
@@ -97,7 +90,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
     setMobileModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = (e) => {
     e.preventDefault();
     if (!formTitle.trim()) return;
     const parsedTags = formTags
@@ -125,7 +118,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
       );
     } else {
       const nextNum = 101 + references.length;
-      const newRef: AdminReferenceItem = {
+      const newRef = {
         id: `REF-0${nextNum}`,
         format: formFormat,
         title: formTitle.trim(),
@@ -144,7 +137,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
     setMobileModalOpen(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id) => {
     setReferences((prev) => prev.filter((r) => r.id !== id));
   };
 
@@ -177,7 +170,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
           value={formTitle}
           onChange={(e) => setFormTitle(e.target.value)}
           placeholder="Masukkan judul lengkap buku / jurnal / karya ilmiah..."
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -187,7 +180,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
         </label>
         <select
           value={formFormat}
-          onChange={(e) => setFormFormat(e.target.value as AdminReferenceItem['format'])}
+          onChange={(e) => setFormFormat(e.target.value)}
           className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 bg-white focus:outline-none focus:border-[#2563EB]"
         >
           <option value="BUKU">Buku</option>
@@ -222,7 +215,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
           value={formAuthor}
           onChange={(e) => setFormAuthor(e.target.value)}
           placeholder="Masukkan nama penulis / peneliti..."
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -234,7 +227,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
           type="number"
           value={formYear}
           onChange={(e) => setFormYear(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -247,23 +240,23 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
           value={formAbstract}
           onChange={(e) => setFormAbstract(e.target.value)}
           placeholder="Tulis ringkasan isi dokumen..."
-          className="w-full p-2.5 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full p-2.5 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
-          className="py-2 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
+          className="py-2 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] sm:text-[11.5px] leading-tight font-semibold text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <Upload className="w-3.5 h-3.5 text-slate-500" />
-          <span>Unggah Berkas PDF</span>
+          <Upload className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+          <span>Unggah PDF</span>
         </button>
         <button
           type="button"
-          className="py-2 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
+          className="py-2 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] sm:text-[11.5px] leading-tight font-semibold text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <Upload className="w-3.5 h-3.5 text-slate-500" />
+          <Upload className="w-3.5 h-3.5 text-slate-500 shrink-0" />
           <span>Unggah Sampul</span>
         </button>
       </div>
@@ -276,7 +269,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
           type="text"
           value={formTags}
           onChange={(e) => setFormTags(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -320,26 +313,26 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
         } gap-5 items-start`}
       >
         {/* Left Table Panel */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
+        <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0 w-full overflow-hidden">
           {/* Toolbar */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 mb-4">
             <button
               type="button"
               onClick={openNewForm}
-              className="h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              className="h-10 sm:h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Referensi Baru</span>
             </button>
 
-            <div className="flex-1 min-w-[200px] h-9.5 px-3 rounded-lg border border-slate-200 bg-white flex items-center gap-2 focus-within:border-[#2563EB]">
+            <div className="flex-1 min-w-0 sm:min-w-[200px] h-10 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white flex items-center gap-2 focus-within:border-[#2563EB]">
               <Search className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 type="text"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Cari judul, penulis, atau kata kunci..."
-                className="w-full bg-transparent text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-base sm:text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
               />
             </div>
 
@@ -347,7 +340,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
               <select
                 value={formatFilter}
                 onChange={(e) => setFormatFilter(e.target.value)}
-                className="h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
               >
                 <option value="Semua">Filter Format</option>
                 <option value="BUKU">Buku</option>
@@ -358,7 +351,7 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
               >
                 <option value="Semua">Filter Kategori</option>
                 <option value="Basis Data">Basis Data</option>
@@ -369,8 +362,12 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
             </div>
           </div>
 
+          <p className="sm:hidden text-[11px] text-slate-400 mb-2">
+            Geser tabel ke samping untuk melihat semua kolom →
+          </p>
+
           {/* Responsive Table */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
             <table className="w-full text-left text-[12.5px] min-w-[740px]">
               <thead>
                 <tr className="border-y border-slate-200 bg-slate-50/70 text-slate-700 font-bold">
@@ -512,8 +509,17 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
 
       {/* Mobile/Tablet Modal for Add/Edit Reference */}
       {mobileModalOpen && (
-        <div className="xl:hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-5 shadow-xl">
+        <div
+          className="xl:hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-3 sm:p-4"
+          onClick={() => {
+            setMobileModalOpen(false);
+            setEditingId(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             {formContent}
           </div>
         </div>
@@ -521,8 +527,14 @@ export const AdminReferencesPage: React.FC<AdminReferencesPageProps> = ({
 
       {/* Preview Modal */}
       {previewItem && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-5 shadow-xl space-y-3">
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-3 sm:p-4"
+          onClick={() => setPreviewItem(null)}
+        >
+          <div
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between">
               <span
                 className={`px-2.5 py-0.5 rounded text-[11px] font-bold ${getRefBadgeStyle(

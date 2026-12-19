@@ -11,22 +11,17 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { AdminVideoItem } from '../types/infolearn';
 import { ADMIN_CATEGORIES, INITIAL_ADMIN_VIDEOS } from '../data/mockAdminData';
 
-interface AdminVideosPageProps {
-  globalSearch: string;
-}
-
-export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }) => {
-  const [videos, setVideos] = useState<AdminVideoItem[]>(INITIAL_ADMIN_VIDEOS);
-  const [activeTab, setActiveTab] = useState<'videos' | 'categories'>('videos');
+export const AdminVideosPage = ({ globalSearch }) => {
+  const [videos, setVideos] = useState(INITIAL_ADMIN_VIDEOS);
+  const [activeTab, setActiveTab] = useState('videos');
   const [searchText, setSearchText] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('Semua Kategori');
   const [currentPage, setCurrentPage] = useState(1);
 
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState(null);
   const [formTitle, setFormTitle] = useState('');
   const [formInstructor, setFormInstructor] = useState('');
   const [formCategory, setFormCategory] = useState('AI & Graph');
@@ -65,7 +60,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
     setMobileModalOpen(true);
   };
 
-  const openEditForm = (v: AdminVideoItem) => {
+  const openEditForm = (v) => {
     setEditingId(v.id);
     setFormTitle(v.title);
     setFormInstructor(v.instructor);
@@ -77,7 +72,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
     setMobileModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = (e) => {
     e.preventDefault();
     if (!formTitle.trim()) return;
     const parsedTags = formTags
@@ -104,7 +99,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
         )
       );
     } else {
-      const newVideo: AdminVideoItem = {
+      const newVideo = {
         id: `VID-${317 + videos.length}`,
         title: formTitle.trim(),
         instructor: formInstructor.trim() || 'Kak Rian, M.T.',
@@ -154,7 +149,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           value={formTitle}
           onChange={(e) => setFormTitle(e.target.value)}
           placeholder="Masukkan judul video tutorial pembelajaran..."
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -167,7 +162,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           value={formInstructor}
           onChange={(e) => setFormInstructor(e.target.value)}
           placeholder="Masukkan nama pemateri..."
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -196,7 +191,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           type="text"
           value={formDuration}
           onChange={(e) => setFormDuration(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -209,7 +204,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           value={formDesc}
           onChange={(e) => setFormDesc(e.target.value)}
           placeholder="Ringkasan materi yang dibahas dalam video..."
-          className="w-full p-2.5 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+          className="w-full p-2.5 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -221,7 +216,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           type="text"
           value={formUrl}
           onChange={(e) => setFormUrl(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -229,7 +224,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
         type="button"
         className="w-full py-2 px-3 rounded-lg border border-dashed border-slate-300 hover:bg-slate-50 text-[12px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
       >
-        <Upload className="w-3.5 h-3.5 text-slate-500" />
+        <Upload className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span>Unggah Thumbnail Video</span>
       </button>
 
@@ -241,7 +236,7 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           type="text"
           value={formTags}
           onChange={(e) => setFormTags(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 
@@ -314,33 +309,33 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
       {activeTab === 'videos' ? (
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_330px] gap-5 items-start">
           {/* Video Table Panel */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
+          <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0 w-full overflow-hidden">
             {/* Toolbar */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 mb-4">
               <button
                 type="button"
                 onClick={openNewForm}
-                className="h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                className="h-10 sm:h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Video Tutorial</span>
               </button>
 
-              <div className="flex-1 min-w-[200px] h-9.5 px-3 rounded-lg border border-slate-200 bg-white flex items-center gap-2 focus-within:border-[#2563EB]">
+              <div className="flex-1 min-w-0 sm:min-w-[200px] h-10 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white flex items-center gap-2 focus-within:border-[#2563EB]">
                 <Search className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder="Cari judul video, pemateri, atau tag..."
-                  className="w-full bg-transparent text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-base sm:text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                 />
               </div>
 
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
               >
                 <option value="Semua Kategori">Semua Kategori</option>
                 <option value="AI & Graph">AI &amp; Graph</option>
@@ -351,8 +346,12 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
               </select>
             </div>
 
+            <p className="sm:hidden text-[11px] text-slate-400 mb-2">
+              Geser tabel ke samping untuk melihat semua kolom →
+            </p>
+
             {/* Table */}
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full text-left text-[12.5px] min-w-[740px]">
                 <thead>
                   <tr className="border-y border-slate-200 bg-slate-50/70 text-slate-700 font-bold">
@@ -497,15 +496,15 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
           {ADMIN_CATEGORIES.map((cat) => (
             <div
               key={cat.name}
-              className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between"
+              className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between gap-3"
             >
-              <div>
-                <h3 className="font-bold text-[15px] text-slate-900">{cat.name}</h3>
+              <div className="min-w-0">
+                <h3 className="font-bold text-[15px] text-slate-900 truncate">{cat.name}</h3>
                 <p className="text-[12.5px] text-slate-500 mt-1">
                   {cat.count} Referensi • {cat.videos} Video Tutorial
                 </p>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11.5px] font-semibold">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11.5px] font-semibold shrink-0">
                 Aktif
               </span>
             </div>
@@ -515,8 +514,17 @@ export const AdminVideosPage: React.FC<AdminVideosPageProps> = ({ globalSearch }
 
       {/* Mobile/Tablet Modal */}
       {mobileModalOpen && (
-        <div className="xl:hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-5 shadow-xl">
+        <div
+          className="xl:hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-3 sm:p-4"
+          onClick={() => {
+            setMobileModalOpen(false);
+            setEditingId(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             {formContent}
           </div>
         </div>

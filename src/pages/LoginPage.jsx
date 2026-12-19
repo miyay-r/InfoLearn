@@ -11,37 +11,34 @@ import {
   Sparkles,
   Video,
 } from 'lucide-react';
-import { UserRole } from '../types/infolearn';
 import { HeroRobotIllustration } from '../components/HeroRobotIllustration';
 
-interface LoginPageProps {
-  initialRole?: UserRole;
-  onLogin: (role: UserRole, email: string) => void;
-}
-
-export const LoginPage: React.FC<LoginPageProps> = ({
+export const LoginPage = ({
   initialRole = 'student',
   onLogin,
 }) => {
-  const [selectedRole, setSelectedRole] = useState<UserRole>(initialRole);
+  const [selectedRole, setSelectedRole] = useState(initialRole);
   const [email, setEmail] = useState(
     initialRole === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id'
   );
   const [password, setPassword] = useState('••••••••••••');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSelectRole = (role: UserRole) => {
+  const handleSelectRole = (role) => {
     setSelectedRole(role);
     setEmail(role === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin(selectedRole, email.trim() || (selectedRole === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id'));
+    onLogin(
+      selectedRole,
+      email.trim() || (selectedRole === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id')
+    );
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] relative overflow-hidden flex flex-col justify-between">
+    <div className="min-h-dvh bg-[#F7F9FC] relative overflow-hidden flex flex-col justify-between">
       {/* Subtle blueprint grid background */}
       <div
         className="absolute inset-0 opacity-45 pointer-events-none"
@@ -55,15 +52,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       />
 
       {/* Top Brand Header */}
-      <header className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      <header className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <svg
-            width="30"
-            height="26"
+            width="28"
+            height="24"
             viewBox="0 0 32 28"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="shrink-0"
+            className="shrink-0 sm:w-[30px] sm:h-[26px]"
           >
             <path
               d="M16 6.2C13.4 4.3 9.2 3.4 3.5 4C2.67 4.09 2 4.78 2 5.62V21.5C2 22.42 2.81 23.13 3.72 23.02C9.25 22.36 13.34 23.22 16 25C18.66 23.22 22.75 22.36 28.28 23.02C29.19 23.13 30 22.42 30 21.5V5.62C30 4.78 29.33 4.09 28.5 4C22.8 3.4 18.6 4.3 16 6.2Z"
@@ -88,12 +85,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               strokeLinejoin="round"
             />
           </svg>
-          <span className="text-[20px] sm:text-[22px] font-extrabold tracking-tight text-[#1E3A8A]">
+          <span className="text-[19px] sm:text-[22px] font-extrabold tracking-tight text-[#1E3A8A]">
             InfoLearn
           </span>
         </div>
 
-        <span className="text-[12px] sm:text-[13px] font-medium text-slate-500">
+        <span className="text-[11px] sm:text-[13px] font-medium text-slate-500 text-right leading-tight">
           Repositori Literasi Informatika
         </span>
       </header>
@@ -257,7 +254,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@infolearn.id"
-                    className="w-full bg-transparent text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -282,7 +279,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Masukkan kata sandi"
-                    className="w-full bg-transparent text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                   <button
                     type="button"

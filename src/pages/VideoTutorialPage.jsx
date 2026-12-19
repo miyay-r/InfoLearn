@@ -14,17 +14,9 @@ import {
   Star,
   Volume2,
 } from 'lucide-react';
-import { PageId } from '../types/infolearn';
 import { VIDEO_RELATED_LITERATURE } from '../data/mockMaterials';
 import { getFormatBadgeClass } from '../components/MaterialCard';
 import { MaterialCover } from '../components/MaterialCover';
-
-interface VideoTutorialPageProps {
-  isFavorite: boolean;
-  onToggleFavorite: () => void;
-  onNavigate: (page: PageId) => void;
-  onAskTutor: (prompt?: string) => void;
-}
 
 const CURRICULUM_ITEMS = [
   { num: 1, title: 'Pengenalan Struktur Data & Kompleksitas Big-O', duration: '18:20' },
@@ -35,25 +27,23 @@ const CURRICULUM_ITEMS = [
   { num: 6, title: 'Graph Traversal: BFS & DFS', duration: '35:10' },
 ];
 
-export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
+export const VideoTutorialPage = ({
   isFavorite,
   onToggleFavorite,
   onNavigate,
   onAskTutor,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState<'1.0x' | '1.25x' | '1.5x' | '2.0x'>('1.0x');
+  const [playbackRate, setPlaybackRate] = useState('1.0x');
   const [progress, setProgress] = useState(44);
-  const [activeTab, setActiveTab] = useState<'deskripsi' | 'kurikulum' | 'diskusi' | 'catatan'>(
-    'deskripsi'
-  );
+  const [activeTab, setActiveTab] = useState('deskripsi');
   const [noteText, setNoteText] = useState(
     '18:42 — Node root pada Binary Search Tree memisahkan nilai lebih kecil ke kiri dan lebih besar ke kanan.'
   );
   const [copiedShare, setCopiedShare] = useState(false);
 
   const cycleSpeed = () => {
-    const order: Array<'1.0x' | '1.25x' | '1.5x' | '2.0x'> = ['1.0x', '1.25x', '1.5x', '2.0x'];
+    const order = ['1.0x', '1.25x', '1.5x', '2.0x'];
     const next = order[(order.indexOf(playbackRate) + 1) % order.length];
     setPlaybackRate(next);
   };
@@ -131,22 +121,22 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
               {/* IDE Split Body */}
               <div className="flex-1 grid grid-cols-[1.15fr_0.85fr] overflow-hidden">
                 {/* Left: Code Editor & Terminal */}
-                <div className="bg-[#161920] border-r border-white/10 p-2 sm:p-3 font-mono text-[7.5px] sm:text-[10px] md:text-[11px] leading-relaxed text-slate-300 flex flex-col justify-between overflow-hidden">
+                <div className="bg-[#161920] border-r border-white/10 p-2 sm:p-3 font-mono text-[7px] sm:text-[10px] md:text-[11px] leading-[1.3] sm:leading-relaxed text-slate-300 flex flex-col justify-between overflow-hidden">
                   <div className="space-y-0.5">
-                    <div className="text-slate-500">1 &nbsp;<span className="text-sky-400">class</span> <span className="text-amber-300">TreeNode</span>:</div>
-                    <div className="text-slate-500">2 &nbsp;&nbsp;&nbsp;<span className="text-sky-400">def</span> <span className="text-blue-300">__init__</span>(self, val):</div>
-                    <div className="text-slate-500">3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.val = val</div>
-                    <div className="text-slate-500">4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.left = <span className="text-purple-400">None</span></div>
-                    <div className="text-slate-500">5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.right = <span className="text-purple-400">None</span></div>
-                    <div className="text-slate-500 mt-1">6</div>
-                    <div className="text-slate-500">7 &nbsp;<span className="text-sky-400">def</span> <span className="text-emerald-300">insert_bst</span>(root, key):</div>
-                    <div className="text-slate-500">8 &nbsp;&nbsp;&nbsp;<span className="text-sky-400">if</span> root <span className="text-sky-400">is None</span>:</div>
-                    <div className="text-slate-500">9 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-sky-400">return</span> TreeNode(key)</div>
-                    <div className="text-slate-500">10 &nbsp;&nbsp;<span className="text-sky-400">if</span> key &lt; root.val:</div>
-                    <div className="text-slate-500">11 &nbsp;&nbsp;&nbsp;&nbsp;root.left = insert_bst(root.left, key)</div>
-                    <div className="text-slate-500">12 &nbsp;&nbsp;<span className="text-sky-400">else</span>:</div>
-                    <div className="text-slate-500">13 &nbsp;&nbsp;&nbsp;&nbsp;root.right = insert_bst(root.right, key)</div>
-                    <div className="text-slate-500">14 &nbsp;&nbsp;<span className="text-sky-400">return</span> root</div>
+                    <div className="text-slate-500 whitespace-nowrap">1 &nbsp;<span className="text-sky-400">class</span> <span className="text-amber-300">TreeNode</span>:</div>
+                    <div className="text-slate-500 whitespace-nowrap">2 &nbsp;&nbsp;&nbsp;<span className="text-sky-400">def</span> <span className="text-blue-300">__init__</span>(self, val):</div>
+                    <div className="text-slate-500 whitespace-nowrap">3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.val = val</div>
+                    <div className="text-slate-500 whitespace-nowrap">4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.left = <span className="text-purple-400">None</span></div>
+                    <div className="text-slate-500 whitespace-nowrap">5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.right = <span className="text-purple-400">None</span></div>
+                    <div className="text-slate-500 mt-0.5 sm:mt-1">6</div>
+                    <div className="text-slate-500 whitespace-nowrap">7 &nbsp;<span className="text-sky-400">def</span> <span className="text-emerald-300">insert_bst</span>(root, key):</div>
+                    <div className="text-slate-500 whitespace-nowrap">8 &nbsp;&nbsp;&nbsp;<span className="text-sky-400">if</span> root <span className="text-sky-400">is None</span>:</div>
+                    <div className="text-slate-500 whitespace-nowrap">9 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-sky-400">return</span> TreeNode(key)</div>
+                    <div className="hidden sm:block text-slate-500 whitespace-nowrap">10 &nbsp;&nbsp;<span className="text-sky-400">if</span> key &lt; root.val:</div>
+                    <div className="hidden sm:block text-slate-500 whitespace-nowrap">11 &nbsp;&nbsp;&nbsp;&nbsp;root.left = insert_bst(root.left, key)</div>
+                    <div className="hidden sm:block text-slate-500 whitespace-nowrap">12 &nbsp;&nbsp;<span className="text-sky-400">else</span>:</div>
+                    <div className="hidden sm:block text-slate-500 whitespace-nowrap">13 &nbsp;&nbsp;&nbsp;&nbsp;root.right = insert_bst(root.right, key)</div>
+                    <div className="hidden sm:block text-slate-500 whitespace-nowrap">14 &nbsp;&nbsp;<span className="text-sky-400">return</span> root</div>
                   </div>
 
                   {/* Mini Terminal */}
@@ -158,10 +148,10 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                 </div>
 
                 {/* Right: Python + Binary Tree Diagram */}
-                <div className="bg-gradient-to-br from-[#1B2230] to-[#131822] p-2 sm:p-4 flex items-center justify-center relative">
-                  <div className="flex items-center gap-2 sm:gap-4">
+                <div className="bg-gradient-to-br from-[#1B2230] to-[#131822] px-2 pt-3 pb-8 sm:p-4 flex items-center justify-center relative">
+                  <div className="flex items-center gap-1.5 sm:gap-4">
                     {/* Python Logo */}
-                    <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14 shrink-0 drop-shadow">
+                    <svg viewBox="0 0 48 48" className="w-7 h-7 sm:w-12 sm:h-12 md:w-14 md:h-14 shrink-0 drop-shadow">
                       <path
                         d="M23.8 6c-7.5 0-7 3.2-7 3.2v3.4h7.2v1H14s-4.8-.5-4.8 7 4.2 7.2 4.2 7.2h2.5v-3.5s-.1-4.2 4.1-4.2h7.1s4 .1 4-3.9V9.9S31.7 6 23.8 6zm-4 2.3a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"
                         fill="#38BDF8"
@@ -173,7 +163,7 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                     </svg>
 
                     {/* Binary Tree Nodes */}
-                    <svg viewBox="0 0 110 95" className="w-16 sm:w-24 md:w-28 h-auto" fill="none">
+                    <svg viewBox="0 0 110 95" className="w-14 sm:w-24 md:w-28 h-auto" fill="none">
                       <line x1="55" y1="16" x2="30" y2="44" stroke="#64748B" strokeWidth="1.8" />
                       <line x1="55" y1="16" x2="80" y2="44" stroke="#64748B" strokeWidth="1.8" />
                       <line x1="30" y1="44" x2="18" y2="74" stroke="#64748B" strokeWidth="1.8" />
@@ -208,7 +198,7 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
             </div>
 
             {/* Instructor PiP Webcam Overlay */}
-            <div className="absolute top-7 sm:top-9 right-2 sm:right-3 w-16 h-11 sm:w-24 sm:h-16 md:w-28 md:h-[72px] rounded-md sm:rounded-lg overflow-hidden border border-white/25 bg-gradient-to-b from-slate-200 to-slate-300 shadow-lg flex items-end justify-center">
+            <div className="hidden sm:flex absolute top-9 right-3 w-24 h-16 md:w-28 md:h-[72px] rounded-lg overflow-hidden border border-white/25 bg-gradient-to-b from-slate-200 to-slate-300 shadow-lg items-end justify-center">
               <svg viewBox="0 0 80 64" className="w-full h-full">
                 <rect width="80" height="64" fill="#E2E8F0" />
                 <rect x="6" y="8" width="20" height="24" rx="2" fill="#CBD5E1" />
@@ -223,31 +213,33 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? 'Jeda video' : 'Putar video'}
-              className="absolute inset-0 m-auto w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white transition-transform hover:scale-105 cursor-pointer z-10"
+              className="absolute inset-0 m-auto -translate-y-2 sm:translate-y-0 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white transition-transform hover:scale-105 cursor-pointer z-10"
             >
               {isPlaying ? (
-                <Pause className="w-5 h-5 sm:w-6 sm:h-6 fill-white" />
+                <Pause className="w-4 h-4 sm:w-6 sm:h-6 fill-white" />
               ) : (
-                <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5" />
+                <Play className="w-4 h-4 sm:w-6 sm:h-6 fill-white ml-0.5" />
               )}
             </button>
 
             {/* Bottom Controls Overlay */}
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent pt-5 sm:pt-6 pb-2 sm:pb-2.5 px-2.5 sm:px-3.5 z-20">
-              {/* Scrubber */}
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent pt-4 sm:pt-6 pb-2 sm:pb-2.5 px-2.5 sm:px-3.5 z-20">
+              {/* Scrubber with enlarged mobile touch target */}
               <div
                 onClick={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const pct = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
                   setProgress(Math.round(pct));
                 }}
-                className="w-full h-1.5 bg-white/25 rounded-full cursor-pointer mb-2 sm:mb-2.5 relative"
+                className="py-2 -my-1 mb-1 sm:mb-1.5 cursor-pointer"
               >
-                <div
-                  className="h-full bg-white rounded-full relative"
-                  style={{ width: `${progress}%` }}
-                >
-                  <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white shadow" />
+                <div className="w-full h-1.5 bg-white/25 rounded-full relative">
+                  <div
+                    className="h-full bg-white rounded-full relative"
+                    style={{ width: `${progress}%` }}
+                  >
+                    <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white shadow" />
+                  </div>
                 </div>
               </div>
 
@@ -301,38 +293,38 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
           </div>
 
           {/* Action Buttons Row */}
-          <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
               <button
                 type="button"
                 onClick={onToggleFavorite}
-                className={`px-3.5 sm:px-4 py-2 rounded-lg border text-[12.5px] sm:text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`col-span-2 sm:col-span-1 px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-lg border text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   isFavorite
                     ? 'bg-[#2563EB] border-[#2563EB] text-white'
                     : 'bg-white border-[#2563EB] text-[#2563EB] hover:bg-blue-50'
                 }`}
               >
-                <Star className={`w-4 h-4 ${isFavorite ? 'fill-white' : ''}`} />
+                <Star className={`w-4 h-4 shrink-0 ${isFavorite ? 'fill-white' : ''}`} />
                 <span>{isFavorite ? 'Tersimpan di Favorit' : 'Simpan ke Favorit'}</span>
               </button>
 
               <button
                 type="button"
-                className="px-3.5 sm:px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
-                <Download className="w-4 h-4 text-slate-500" />
+                <Download className="w-4 h-4 text-slate-500 shrink-0" />
                 <span>Unduh Modul</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="px-3.5 sm:px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 {copiedShare ? (
-                  <Check className="w-4 h-4 text-emerald-600" />
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                 ) : (
-                  <Share2 className="w-4 h-4 text-slate-500" />
+                  <Share2 className="w-4 h-4 text-slate-500 shrink-0" />
                 )}
                 <span>{copiedShare ? 'Tautan Disalin' : 'Bagikan'}</span>
               </button>
@@ -353,10 +345,10 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
           {/* Detail Tabs */}
           <div className="mt-6 border-b border-slate-200 flex items-center gap-6 sm:gap-7 overflow-x-auto no-scrollbar">
             {[
-              { id: 'deskripsi' as const, label: 'Deskripsi' },
-              { id: 'kurikulum' as const, label: 'Kurikulum Video' },
-              { id: 'diskusi' as const, label: 'Diskusi' },
-              { id: 'catatan' as const, label: 'Catatan' },
+              { id: 'deskripsi', label: 'Deskripsi' },
+              { id: 'kurikulum', label: 'Kurikulum Video' },
+              { id: 'diskusi', label: 'Diskusi' },
+              { id: 'catatan', label: 'Catatan' },
             ].map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -401,7 +393,7 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                   </div>
                   <div>
                     <div className="text-[14px] font-bold text-slate-900">
-                      Rian Aditya, S.Kom., M.T.
+                      Iyay, S.Kom., M.T.
                     </div>
                     <div className="text-[12px] text-slate-500">
                       Senior Software Engineer &amp; Instructor
@@ -423,13 +415,13 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                 {CURRICULUM_ITEMS.map((item) => (
                   <div
                     key={item.num}
-                    className={`px-4 py-3 flex items-center justify-between gap-3 ${
+                    className={`px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 ${
                       item.active ? 'bg-blue-50/70' : 'hover:bg-slate-50'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <span
-                        className={`w-6 h-6 rounded-full text-[11.5px] font-bold flex items-center justify-center ${
+                        className={`w-6 h-6 rounded-full text-[11.5px] font-bold flex items-center justify-center shrink-0 ${
                           item.active
                             ? 'bg-[#2563EB] text-white'
                             : 'bg-slate-100 text-slate-600'
@@ -438,14 +430,14 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                         {item.num}
                       </span>
                       <span
-                        className={`text-[13.5px] ${
+                        className={`text-[13px] sm:text-[13.5px] leading-snug ${
                           item.active ? 'font-bold text-[#2563EB]' : 'font-medium text-slate-800'
                         }`}
                       >
                         {item.title}
                       </span>
                     </div>
-                    <span className="text-[12px] font-mono text-slate-500">{item.duration}</span>
+                    <span className="text-[12px] font-mono text-slate-500 shrink-0">{item.duration}</span>
                   </div>
                 ))}
               </div>
@@ -474,7 +466,7 @@ export const VideoTutorialPage: React.FC<VideoTutorialPageProps> = ({
                   value={noteText}
                   onChange={(e) => setNoteText(e.target.value)}
                   rows={3}
-                  className="w-full rounded-lg border border-slate-200 p-3 text-[13px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-lg border border-slate-200 p-3 text-base sm:text-[13px] text-slate-700 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
             )}

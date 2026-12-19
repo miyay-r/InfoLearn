@@ -1,6 +1,4 @@
-import { AdminReferenceItem, AdminVideoItem } from '../types/infolearn';
-
-export const INITIAL_ADMIN_REFERENCES: AdminReferenceItem[] = [
+export const INITIAL_ADMIN_REFERENCES = [
   {
     id: 'REF-0101',
     format: 'BUKU',
@@ -48,7 +46,7 @@ export const INITIAL_ADMIN_REFERENCES: AdminReferenceItem[] = [
   },
 ];
 
-export const INITIAL_ADMIN_VIDEOS: AdminVideoItem[] = [
+export const INITIAL_ADMIN_VIDEOS = [
   {
     id: 'VID-316',
     title: 'Implementasi Algoritma Dijkstra di Python',

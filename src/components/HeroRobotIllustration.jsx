@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const HeroRobotIllustration: React.FC = () => {
+export const HeroRobotIllustration = () => {
   return (
     <div className="relative w-[240px] h-[220px] sm:w-[270px] sm:h-[240px] flex items-center justify-center select-none">
       {/* Soft radial glow */}

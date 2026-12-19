@@ -1,6 +1,4 @@
-import { ChatConversation, LearningMaterial, SavedCollectionItem } from '../types/infolearn';
-
-export const LEARNING_MATERIALS: LearningMaterial[] = [
+export const LEARNING_MATERIALS = [
   {
     id: 'sistem-basis-data',
     format: 'Buku',
@@ -42,8 +40,8 @@ export const LEARNING_MATERIALS: LearningMaterial[] = [
     title: 'Optimasi Query Database Terdistribusi pada Arsitektur Microservices',
     description:
       'Skripsi analisis performa pemrosesan query pada basis data terdistribusi menggunakan MongoDB dan PostgreSQL.',
-    author: 'Rian Aditya, S.Kom.',
-    metaText: 'Rian Aditya, S.Kom. • Universitas Informatika • 2023',
+    author: 'Iyay, S.Kom.',
+    metaText: 'Iyay, S.Kom. • Universitas Informatika • 2023',
     year: 2023,
     category: 'Basis Data',
     difficulty: 'Lanjutan',
@@ -140,42 +138,42 @@ export const LEARNING_MATERIALS: LearningMaterial[] = [
 export const VIDEO_RELATED_LITERATURE = [
   {
     id: 'sistem-basis-data',
-    format: 'Buku' as const,
+    format: 'Buku',
     title: 'Sistem Basis Data: Teori dan Implementasi Praktis',
     meta: 'Prof. Dr. Ir. Budi Santoso • 2023',
     rating: 4.8,
-    coverVariant: 'book-db' as const,
+    coverVariant: 'book-db',
     coverTitle: 'Sistem Basis Data:',
     coverSubtitle: 'Teori & Praktik',
   },
   {
     id: 'ml-deteksi-anomali',
-    format: 'Jurnal Ilmiah' as const,
+    format: 'Jurnal Ilmiah',
     title: 'Penerapan Machine Learning untuk Deteksi Anomali Jaringan',
     meta: 'Dr. Ahmad Fauzi et al. • Jurnal Informatika Vol. 12 • 2024',
-    coverVariant: 'journal-ml' as const,
+    coverVariant: 'journal-ml',
     coverTitle: 'Penerapan Machine Learning untuk Deteksi Anomali Jaringan',
   },
   {
     id: 'optimasi-query-microservices',
-    format: 'Karya Ilmiah' as const,
+    format: 'Karya Ilmiah',
     title: 'Optimasi Query Database Terdistribusi pada Arsitektur Microservices',
-    meta: 'Rian Aditya, S.Kom. • Universitas Informatika • 2023',
-    coverVariant: 'thesis-db' as const,
+    meta: 'Iyay, S.Kom. • Universitas Informatika • 2023',
+    coverVariant: 'thesis-db',
     coverTitle: 'Optimasi Query Database Terdistribusi pada Arsitektur Microservices',
   },
   {
     id: 'struktur-data-python-book',
-    format: 'Buku' as const,
+    format: 'Buku',
     title: 'Struktur Data dan Algoritma dalam Python',
     meta: 'Dr. Hendra Wijaya • 2022',
     rating: 4.9,
-    coverVariant: 'book-dsa' as const,
+    coverVariant: 'book-dsa',
     coverTitle: 'Struktur Data & Algoritma dalam Python',
   },
 ];
 
-export const INITIAL_CONVERSATIONS: ChatConversation[] = [
+export const INITIAL_CONVERSATIONS = [
   {
     id: 'conv-1',
     title: 'Normalisasi Database (1NF, 2NF, 3NF)',
@@ -230,7 +228,7 @@ export const INITIAL_CONVERSATIONS: ChatConversation[] = [
             id: 'rec-3',
             format: 'Karya Ilmiah',
             title: 'Optimasi Struktur Skema Relasional Melalui Normalisasi 3NF',
-            meta: 'Rian Aditya, S.Kom. • Universitas Informatika • 2023',
+            meta: 'Iyay, S.Kom. • Universitas Informatika • 2023',
             coverVariant: 'thesis-norm',
             coverTitle: 'Optimasi Struktur Skema Relasional Melalui Normalisasi 3NF',
           },
@@ -392,7 +390,7 @@ export const INITIAL_CONVERSATIONS: ChatConversation[] = [
   },
 ];
 
-export const COLLECTION_ITEMS: SavedCollectionItem[] = [
+export const COLLECTION_ITEMS = [
   {
     id: 'sistem-basis-data',
     format: 'Buku',
@@ -438,7 +436,7 @@ export const COLLECTION_ITEMS: SavedCollectionItem[] = [
     id: 'optimasi-query-microservices',
     format: 'Karya Ilmiah',
     title: 'Optimasi Query Database Terdistribusi pada Arsitektur Microservices',
-    metaText: 'Rian Aditya, S.Kom. • Universitas Informatika • 2023',
+    metaText: 'Iyay, S.Kom. • Universitas Informatika • 2023',
     tags: ['#BasisData', '#Microservices'],
     coverVariant: 'thesis-db',
     coverTitle: 'Optimasi Query Database Terdistribusi pada Arsitektur Microservices',
@@ -501,4 +499,3 @@ export const COLLECTION_ITEMS: SavedCollectionItem[] = [
     savedOrder: 8,
   },
 ];
-

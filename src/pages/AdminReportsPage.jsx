@@ -5,7 +5,7 @@ import {
   TOP_RECOMMENDED_MATERIALS,
 } from '../data/mockAdminData';
 
-export const AdminReportsPage: React.FC = () => {
+export const AdminReportsPage = () => {
   const [period, setPeriod] = useState('01 Nov 2026 - 30 Nov 2026');
   const [exported, setExported] = useState(false);
 
@@ -15,12 +15,12 @@ export const AdminReportsPage: React.FC = () => {
   };
 
   // Dual line chart points
-  const mapY = (val: number) => 130 - (val / 200) * 112;
+  const mapY = (val) => 130 - (val / 200) * 112;
   const xs = [48, 158, 268, 378];
   const chatSeries = [42, 126, 86, 178];
   const recSeries = [85, 68, 138, 118];
 
-  const buildPolyline = (vals: number[]) =>
+  const buildPolyline = (vals) =>
     vals.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
 
   return (
@@ -36,11 +36,11 @@ export const AdminReportsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full md:w-auto shrink-0">
           <select
             value={period}
             onChange={(e) => setPeriod(e.target.value)}
-            className="h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+            className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
           >
             <option value="01 Nov 2026 - 30 Nov 2026">
               Periode: 01 Nov 2026 - 30 Nov 2026
@@ -53,9 +53,9 @@ export const AdminReportsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleExport}
-            className="h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[12.5px] font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="w-full sm:w-auto h-10 sm:h-9.5 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 shrink-0" />
             <span>{exported ? 'Laporan Diekspor!' : 'Ekspor Laporan (PDF / CSV)'}</span>
           </button>
         </div>
@@ -111,7 +111,7 @@ export const AdminReportsPage: React.FC = () => {
       {/* Middle 2-Column Charts */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {/* Horizontal Stacked Bar Chart */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+        <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs overflow-hidden">
           <h2 className="text-[15.5px] font-bold text-slate-900 mb-4">
             Distribusi Akses per Kategori Keilmuan
           </h2>
@@ -121,12 +121,12 @@ export const AdminReportsPage: React.FC = () => {
               const docPct = (item.docs / 4200) * 100;
               const vidPct = (item.videos / 4200) * 100;
               return (
-                <div key={item.label} className="grid grid-cols-[120px_1fr] sm:grid-cols-[140px_1fr] items-center gap-3">
-                  <span className="text-[12.5px] font-medium text-slate-700 text-right truncate">
+                <div key={item.label} className="grid grid-cols-[96px_1fr] sm:grid-cols-[140px_1fr] items-center gap-2 sm:gap-3">
+                  <span className="text-[11.5px] sm:text-[12.5px] font-medium text-slate-700 text-right truncate">
                     {item.label}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <div className="flex-1 flex items-center h-5 gap-0.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex-1 flex items-center h-5 gap-0.5 min-w-0">
                       <div
                         className="h-full bg-[#3B82F6] rounded-l-xs"
                         style={{ width: `${docPct}%` }}
@@ -136,7 +136,7 @@ export const AdminReportsPage: React.FC = () => {
                         style={{ width: `${vidPct}%` }}
                       />
                     </div>
-                    <span className="text-[12px] font-semibold text-slate-700 w-10">
+                    <span className="text-[11.5px] sm:text-[12px] font-semibold text-slate-700 w-9 sm:w-10 text-right shrink-0">
                       {item.total}
                     </span>
                   </div>
@@ -145,7 +145,7 @@ export const AdminReportsPage: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-center gap-5 text-[12px] text-slate-700">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-5 text-[12px] text-slate-700">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 bg-[#3B82F6] rounded-xs" />
               <span>Buku &amp; Jurnal</span>
@@ -158,13 +158,13 @@ export const AdminReportsPage: React.FC = () => {
         </section>
 
         {/* Dual Line Chart */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+        <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs overflow-hidden">
           <h2 className="text-[15.5px] font-bold text-slate-900 mb-3">
             Tren Sesi Chat &amp; Rekomendasi AI Harian
           </h2>
 
-          <div className="w-full overflow-x-auto">
-            <svg viewBox="0 0 420 156" className="w-full min-w-[320px] h-auto">
+          <div className="w-full">
+            <svg viewBox="0 0 420 156" className="w-full h-auto block">
               {[0, 50, 100, 150, 200].map((tick) => {
                 const y = mapY(tick);
                 return (
@@ -219,12 +219,16 @@ export const AdminReportsPage: React.FC = () => {
       </div>
 
       {/* Bottom Top 5 Table */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
-        <h2 className="text-[15.5px] font-bold text-slate-900 mb-3.5">
+      <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs overflow-hidden">
+        <h2 className="text-[15.5px] font-bold text-slate-900 mb-2 sm:mb-3.5">
           Top 5 Materi Paling Sering Direkomendasikan &amp; Diakses
         </h2>
 
-        <div className="overflow-x-auto">
+        <p className="sm:hidden text-[11px] text-slate-400 mb-2">
+          Geser tabel ke samping untuk melihat semua kolom →
+        </p>
+
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <table className="w-full text-left text-[13px] min-w-[680px]">
             <thead>
               <tr className="border-y border-slate-200 bg-slate-50/70 text-slate-700 font-bold">

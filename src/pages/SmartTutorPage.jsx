@@ -13,16 +13,9 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { ChatConversation, ChatMessage, PageId } from '../types/infolearn';
 import { INITIAL_CONVERSATIONS } from '../data/mockMaterials';
 import { getFormatBadgeClass } from '../components/MaterialCard';
 import { MaterialCover } from '../components/MaterialCover';
-
-interface SmartTutorPageProps {
-  pendingPrompt?: string;
-  onConsumePendingPrompt: () => void;
-  onNavigate: (page: PageId) => void;
-}
 
 const PROMPT_SUGGESTIONS = [
   { icon: '💡', label: 'Contoh Kasus 3NF' },
@@ -31,21 +24,22 @@ const PROMPT_SUGGESTIONS = [
   { icon: '🔍', label: 'Ketergantungan Transitif' },
 ];
 
-export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
+export const SmartTutorPage = ({
   pendingPrompt,
   onConsumePendingPrompt,
   onNavigate,
 }) => {
-  const [conversations, setConversations] = useState<ChatConversation[]>(INITIAL_CONVERSATIONS);
-  const [activeConvId, setActiveConvId] = useState<string>('conv-1');
+  const [conversations, setConversations] = useState(INITIAL_CONVERSATIONS);
+  const [activeConvId, setActiveConvId] = useState('conv-1');
   const [inputText, setInputText] = useState('');
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const messagesContainerRef = useRef(null);
+  const hasMountedRef = useRef(false);
 
   const activeConv =
     conversations.find((c) => c.id === activeConvId) || conversations[0];
 
-  const sendMessage = (textToSend: string) => {
+  const sendMessage = (textToSend) => {
     const trimmed = textToSend.trim();
     if (!trimmed) return;
 
@@ -54,14 +48,14 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
       now.getMinutes()
     ).padStart(2, '0')}`;
 
-    const userMsg: ChatMessage = {
+    const userMsg = {
       id: `u-${Date.now()}`,
       role: 'user',
       text: trimmed,
       timestamp,
     };
 
-    const replyMsg: ChatMessage = {
+    const replyMsg = {
       id: `a-${Date.now() + 1}`,
       role: 'assistant',
       text: `Berikut ringkasan konsep terkait "${trimmed}" untuk membantu pemahaman Anda:`,
@@ -97,12 +91,19 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
   }, [pendingPrompt, onConsumePendingPrompt]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const el = messagesContainerRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }
   }, [activeConv.messages.length]);
 
   const handleNewConversation = () => {
     const newId = `conv-${Date.now()}`;
-    const newConv: ChatConversation = {
+    const newConv = {
       id: newId,
       title: 'Percakapan Baru',
       timeAgo: 'Baru saja',
@@ -138,15 +139,24 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
   };
 
   return (
-    <main className="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5">
-      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-4 sm:gap-5 items-stretch h-[calc(100dvh-132px)] min-h-[540px] lg:h-[calc(100vh-106px)] relative">
-        {/* Left Sidebar: Riwayat Percakapan (always shown on lg+, toggled drawer on mobile/tablet) */}
+    <main className="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-5">
+      {/* Mobile History Drawer Backdrop */}
+      {mobileHistoryOpen && (
+        <div
+          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden"
+          onClick={() => setMobileHistoryOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-4 sm:gap-5 items-stretch h-[calc(100dvh-124px)] min-h-[420px] sm:h-[calc(100dvh-140px)] lg:h-[calc(100vh-106px)] lg:min-h-[540px] relative">
+        {/* Left Sidebar: Riwayat Percakapan (slide-over drawer on mobile/tablet, static on lg+) */}
         <aside
           className={`${
             mobileHistoryOpen
-              ? 'flex fixed inset-x-3 top-28 bottom-4 z-40 shadow-2xl'
+              ? 'flex fixed inset-y-0 left-0 z-50 w-[min(300px,84vw)] rounded-r-2xl shadow-2xl'
               : 'hidden'
-          } lg:static lg:flex bg-white rounded-2xl border border-slate-200/90 shadow-xs flex-col justify-between p-4 overflow-y-auto`}
+          } lg:static lg:flex lg:w-auto lg:rounded-2xl lg:shadow-xs bg-white border border-slate-200/90 flex-col justify-between p-4 overflow-y-auto`}
         >
           <div>
             <div className="flex items-center justify-between gap-2 lg:block">
@@ -289,7 +299,10 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
           </div>
 
           {/* Messages Scroll Container */}
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6">
+          <div
+            ref={messagesContainerRef}
+            className="flex-1 overflow-y-auto px-3.5 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6 overscroll-contain"
+          >
             {activeConv.messages.map((msg) => {
               if (msg.role === 'user') {
                 return (
@@ -414,7 +427,6 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
                 </div>
               );
             })}
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Bottom Suggestion Chips + Chat Input */}
@@ -438,27 +450,27 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
                 e.preventDefault();
                 sendMessage(inputText);
               }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5"
+              className="flex items-center gap-2 sm:gap-2.5"
             >
-              <div className="flex-1 h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl border border-slate-200 bg-white focus-within:border-[#2563EB] flex items-center gap-2.5">
+              <div className="flex-1 min-w-0 h-11 px-3 sm:px-4 rounded-xl border border-slate-200 bg-white focus-within:border-[#2563EB] flex items-center gap-2">
                 <input
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Tanya Smart Tutor AI seputar informatika, basis data, atau pemrograman..."
-                  className="w-full bg-transparent text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                  placeholder="Tanya Smart Tutor AI..."
+                  className="w-full min-w-0 bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                 />
                 <button
                   type="button"
                   aria-label="Lampirkan file"
-                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="hidden sm:inline-flex text-slate-400 hover:text-slate-600 cursor-pointer shrink-0"
                 >
                   <Paperclip className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   aria-label="Input suara"
-                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer shrink-0"
                 >
                   <Mic className="w-4 h-4" />
                 </button>
@@ -466,10 +478,11 @@ export const SmartTutorPage: React.FC<SmartTutorPageProps> = ({
 
               <button
                 type="submit"
-                className="h-11 px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-sm flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+                className="h-11 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 fill-white/30" />
-                <span>Tanya Smart Tutor AI</span>
+                <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
+                <span className="sm:hidden">Kirim</span>
+                <span className="hidden sm:inline">Tanya Smart Tutor AI</span>
               </button>
             </form>
           </div>

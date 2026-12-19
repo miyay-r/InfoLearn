@@ -1,14 +1,7 @@
 import React from 'react';
 import { ArrowLeft, CheckCircle2, GraduationCap, LogIn, ShieldCheck } from 'lucide-react';
-import { UserRole } from '../types/infolearn';
 
-interface LogoutPageProps {
-  lastRole: UserRole;
-  lastEmail: string;
-  onBackToLogin: (preferredRole?: UserRole) => void;
-}
-
-export const LogoutPage: React.FC<LogoutPageProps> = ({
+export const LogoutPage = ({
   lastRole,
   lastEmail,
   onBackToLogin,
@@ -16,7 +9,7 @@ export const LogoutPage: React.FC<LogoutPageProps> = ({
   const roleLabel = lastRole === 'admin' ? 'Admin / Kurator' : 'Student';
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
+    <div className="min-h-dvh bg-[#F7F9FC] flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
       <div
         className="absolute inset-0 opacity-40 pointer-events-none"
         style={{
@@ -77,21 +70,21 @@ export const LogoutPage: React.FC<LogoutPageProps> = ({
           <p className="text-[12px] font-medium text-slate-500 mb-2.5">
             Atau masuk kembali dengan memilih role:
           </p>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() => onBackToLogin('student')}
-              className="py-2 px-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-[12.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="py-2.5 sm:py-2 px-2 sm:px-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-[12px] sm:text-[12.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <GraduationCap className="w-4 h-4 text-[#2563EB]" />
+              <GraduationCap className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>Login Student</span>
             </button>
             <button
               type="button"
               onClick={() => onBackToLogin('admin')}
-              className="py-2 px-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-[12.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="py-2.5 sm:py-2 px-2 sm:px-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-[12px] sm:text-[12.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
+              <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>Login Admin</span>
             </button>
           </div>

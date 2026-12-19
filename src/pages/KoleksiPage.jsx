@@ -12,25 +12,11 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { MaterialFormat, PageId, SavedCollectionItem } from '../types/infolearn';
 import { COLLECTION_ITEMS } from '../data/mockMaterials';
 import { getFormatBadgeClass } from '../components/MaterialCard';
 import { MaterialCover } from '../components/MaterialCover';
 
-interface KoleksiPageProps {
-  bookmarkedIds: string[];
-  onToggleBookmark: (id: string) => void;
-  onNavigate: (page: PageId) => void;
-}
-
-type SidebarFilter =
-  | 'all'
-  | 'favorite'
-  | 'in-progress'
-  | 'completed'
-  | `folder:${string}`;
-
-function getTintedCoverBg(format: MaterialFormat): string {
+function getTintedCoverBg(format) {
   switch (format) {
     case 'Buku':
       return 'bg-[#DBEAFE]/75';
@@ -40,23 +26,23 @@ function getTintedCoverBg(format: MaterialFormat): string {
       return 'bg-[#FEF3C7]/75';
     case 'Video Tutorial':
       return 'bg-[#0F274A]';
+    default:
+      return 'bg-slate-100';
   }
 }
 
-export const KoleksiPage: React.FC<KoleksiPageProps> = ({
+export const KoleksiPage = ({
   bookmarkedIds,
   onToggleBookmark,
   onNavigate,
 }) => {
-  const [sidebarFilter, setSidebarFilter] = useState<SidebarFilter>('all');
-  const [activeFormatTab, setActiveFormatTab] = useState<'Semua' | MaterialFormat>('Semua');
+  const [sidebarFilter, setSidebarFilter] = useState('all');
+  const [activeFormatTab, setActiveFormatTab] = useState('Semua');
   const [searchText, setSearchText] = useState('');
-  const [sortBy, setSortBy] = useState<'Terakhir Disimpan' | 'Judul A-Z' | 'Rating Tertinggi'>(
-    'Terakhir Disimpan'
-  );
+  const [sortBy, setSortBy] = useState('Terakhir Disimpan');
   const [currentPage, setCurrentPage] = useState(1);
 
-  const [customFolders, setCustomFolders] = useState<Array<{ name: string; count: number }>>([
+  const [customFolders, setCustomFolders] = useState([
     { name: 'Basis Data & SQL', count: 8 },
     { name: 'Struktur Data & Python', count: 5 },
     { name: 'Machine Learning', count: 3 },
@@ -65,7 +51,7 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
   const [newFolderName, setNewFolderName] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleCreateFolder = (e: React.FormEvent) => {
+  const handleCreateFolder = (e) => {
     e.preventDefault();
     const trimmed = newFolderName.trim();
     if (!trimmed) return;
@@ -77,7 +63,7 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
   };
 
   const filteredItems = useMemo(() => {
-    let list: SavedCollectionItem[] = [...COLLECTION_ITEMS];
+    let list = [...COLLECTION_ITEMS];
 
     if (sidebarFilter === 'favorite') {
       list = list.filter((item) => item.isFavorite);
@@ -115,7 +101,7 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
     return list;
   }, [sidebarFilter, activeFormatTab, searchText, sortBy]);
 
-  const formatTabs: Array<{ id: 'Semua' | MaterialFormat; label: string }> = [
+  const formatTabs = [
     { id: 'Semua', label: 'Semua (24)' },
     { id: 'Buku', label: 'Buku (8)' },
     { id: 'Jurnal Ilmiah', label: 'Jurnal Ilmiah (6)' },
@@ -180,25 +166,25 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
         >
           {[
             {
-              id: 'all' as SidebarFilter,
+              id: 'all',
               label: 'Semua Tersimpan',
               count: 24,
               icon: Bookmark,
             },
             {
-              id: 'favorite' as SidebarFilter,
+              id: 'favorite',
               label: 'Favorit',
               count: 12,
               icon: Star,
             },
             {
-              id: 'in-progress' as SidebarFilter,
+              id: 'in-progress',
               label: 'Sedang Dipelajari',
               count: 6,
               icon: Clock,
             },
             {
-              id: 'completed' as SidebarFilter,
+              id: 'completed',
               label: 'Selesai Dipelajari',
               count: 8,
               icon: Check,
@@ -210,7 +196,10 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setSidebarFilter(item.id)}
+                onClick={() => {
+                  setSidebarFilter(item.id);
+                  setMobileMenuOpen(false);
+                }}
                 className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-[13px] transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-blue-50/80 border border-blue-200/80 text-[#2563EB] font-semibold'
@@ -252,7 +241,7 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
                   onChange={(e) => setNewFolderName(e.target.value)}
                   placeholder="Nama koleksi baru..."
                   autoFocus
-                  className="w-full px-3 py-2 rounded-xl border border-blue-300 text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 rounded-xl border border-blue-300 text-base sm:text-[12.5px] text-slate-800 focus:outline-none focus:border-[#2563EB]"
                 />
                 <div className="flex items-center gap-1.5">
                   <button
@@ -288,13 +277,16 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
           {/* Folder List */}
           <div className="pt-1 space-y-1">
             {customFolders.map((folder) => {
-              const filterKey = `folder:${folder.name}` as SidebarFilter;
+              const filterKey = `folder:${folder.name}`;
               const isActive = sidebarFilter === filterKey;
               return (
                 <button
                   key={folder.name}
                   type="button"
-                  onClick={() => setSidebarFilter(filterKey)}
+                  onClick={() => {
+                    setSidebarFilter(filterKey);
+                    setMobileMenuOpen(false);
+                  }}
                   className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-[13px] transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-blue-50/80 border border-blue-200/80 text-[#2563EB] font-semibold'
@@ -328,7 +320,7 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveFormatTab(tab.id)}
-                    className={`px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       isActive
                         ? 'bg-white border border-slate-200/90 shadow-xs font-bold text-slate-900'
                         : 'text-slate-600 hover:text-slate-900 font-medium'
@@ -341,30 +333,23 @@ export const KoleksiPage: React.FC<KoleksiPageProps> = ({
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div className="w-full sm:w-56 h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2 focus-within:border-[#2563EB]">
+              <div className="w-full sm:w-56 h-10 sm:h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2 focus-within:border-[#2563EB]">
                 <Search className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder="Cari di koleksi saya..."
-                  className="w-full bg-transparent text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                  className="w-full bg-transparent text-base sm:text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                 />
               </div>
 
-              <div className="h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between sm:justify-start gap-1.5 text-[12.5px] shrink-0">
+              <div className="h-10 sm:h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between sm:justify-start gap-1.5 text-[12.5px] shrink-0">
                 <span className="text-slate-500">Urutkan:</span>
                 <select
                   value={sortBy}
-                  onChange={(e) =>
-                    setSortBy(
-                      e.target.value as
-                        | 'Terakhir Disimpan'
-                        | 'Judul A-Z'
-                        | 'Rating Tertinggi'
-                    )
-                  }
-                  className="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer"
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer flex-1 sm:flex-none text-right sm:text-left"
                 >
                   <option value="Terakhir Disimpan">Terakhir Disimpan</option>
                   <option value="Judul A-Z">Judul A-Z</option>

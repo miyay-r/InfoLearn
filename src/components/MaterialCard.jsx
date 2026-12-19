@@ -1,9 +1,7 @@
-import React from 'react';
 import { Bookmark, Star } from 'lucide-react';
-import { LearningMaterial, MaterialFormat } from '../types/infolearn';
 import { MaterialCover } from './MaterialCover';
 
-export function getFormatBadgeClass(format: MaterialFormat): string {
+export function getFormatBadgeClass(format) {
   switch (format) {
     case 'Buku':
       return 'bg-[#3B82F6] text-white';
@@ -13,18 +11,12 @@ export function getFormatBadgeClass(format: MaterialFormat): string {
       return 'bg-[#F59E0B] text-white';
     case 'Video Tutorial':
       return 'bg-[#EF4444] text-white';
+    default:
+      return 'bg-slate-500 text-white';
   }
 }
 
-interface MaterialCardProps {
-  material: LearningMaterial;
-  variant?: 'beranda' | 'katalog';
-  isBookmarked?: boolean;
-  onToggleBookmark?: (id: string) => void;
-  onOpenMaterial?: (material: LearningMaterial) => void;
-}
-
-export const MaterialCard: React.FC<MaterialCardProps> = ({
+export const MaterialCard = ({
   material,
   variant = 'beranda',
   isBookmarked = false,

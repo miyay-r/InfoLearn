@@ -1,19 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { LearningMaterial, MaterialFormat, PageId } from '../types/infolearn';
 import { MaterialCard } from '../components/MaterialCard';
 
-interface KatalogPageProps {
-  materials: LearningMaterial[];
-  initialSearchQuery: string;
-  bookmarkedIds: string[];
-  onToggleBookmark: (id: string) => void;
-  onNavigate: (page: PageId) => void;
-  onAskTutor: (prompt?: string) => void;
-  onOpenMaterial: (material: LearningMaterial) => void;
-}
-
-const FORMAT_OPTIONS: Array<'Semua Format' | MaterialFormat> = [
+const FORMAT_OPTIONS = [
   'Semua Format',
   'Buku',
   'Jurnal Ilmiah',
@@ -32,13 +21,13 @@ const CATEGORY_OPTIONS = [
 
 const YEAR_OPTIONS = ['2024', '2023', '2022', '2021', '≤ 2020'];
 
-const DIFFICULTY_OPTIONS: Array<'Pemula' | 'Menengah' | 'Lanjutan'> = [
+const DIFFICULTY_OPTIONS = [
   'Pemula',
   'Menengah',
   'Lanjutan',
 ];
 
-export const KatalogPage: React.FC<KatalogPageProps> = ({
+export const KatalogPage = ({
   materials,
   initialSearchQuery,
   bookmarkedIds,
@@ -48,21 +37,21 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
   onOpenMaterial,
 }) => {
   const [searchInput, setSearchInput] = useState(initialSearchQuery);
-  const [selectedFormats, setSelectedFormats] = useState<string[]>(['Semua Format']);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([
+  const [selectedFormats, setSelectedFormats] = useState(['Semua Format']);
+  const [selectedCategories, setSelectedCategories] = useState([
     'Basis Data',
     'Struktur Data',
   ]);
-  const [selectedYears, setSelectedYears] = useState<string[]>([]);
-  const [maxYearSlider, setMaxYearSlider] = useState<number>(2024);
-  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>([]);
-  const [activeFormatTab, setActiveFormatTab] = useState<'Semua' | MaterialFormat>('Semua');
-  const [sortBy, setSortBy] = useState<'Terpopuler' | 'Terbaru' | 'Rating Tertinggi'>('Terpopuler');
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [hasInteractedFilters, setHasInteractedFilters] = useState<boolean>(false);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
+  const [selectedYears, setSelectedYears] = useState([]);
+  const [maxYearSlider, setMaxYearSlider] = useState(2024);
+  const [selectedDifficulties, setSelectedDifficulties] = useState([]);
+  const [activeFormatTab, setActiveFormatTab] = useState('Semua');
+  const [sortBy, setSortBy] = useState('Terpopuler');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasInteractedFilters, setHasInteractedFilters] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const toggleFormatCheckbox = (fmt: string) => {
+  const toggleFormatCheckbox = (fmt) => {
     setHasInteractedFilters(true);
     if (fmt === 'Semua Format') {
       setSelectedFormats(['Semua Format']);
@@ -80,7 +69,7 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
     }
   };
 
-  const toggleItem = (value: string, list: string[], setter: (v: string[]) => void) => {
+  const toggleItem = (value, list, setter) => {
     setHasInteractedFilters(true);
     setter(list.includes(value) ? list.filter((i) => i !== value) : [...list, value]);
   };
@@ -160,7 +149,7 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
     sortBy,
   ]);
 
-  const formatTabs: Array<{ id: 'Semua' | MaterialFormat; label: string }> = [
+  const formatTabs = [
     { id: 'Semua', label: 'Semua (432)' },
     { id: 'Buku', label: 'Buku (124)' },
     { id: 'Jurnal Ilmiah', label: 'Jurnal Ilmiah (156)' },
@@ -338,13 +327,22 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleResetFilters}
-            className="w-full py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[13px] font-semibold text-slate-700 transition-colors cursor-pointer"
-          >
-            Atur Ulang Filter
-          </button>
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(false)}
+              className="lg:hidden w-full py-2.5 px-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold transition-colors cursor-pointer"
+            >
+              Terapkan Filter
+            </button>
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="w-full py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[13px] font-semibold text-slate-700 transition-colors cursor-pointer"
+            >
+              Atur Ulang Filter
+            </button>
+          </div>
         </aside>
 
         {/* Right Content Area */}
@@ -361,24 +359,24 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari topik, judul, penulis, atau tutorial..."
-                className="w-full bg-transparent text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <div className="grid grid-cols-[auto_1fr] sm:flex items-center gap-2.5 shrink-0">
               <button
                 type="submit"
-                className="flex-1 sm:flex-none h-11 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors cursor-pointer"
+                className="h-11 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors cursor-pointer"
               >
                 Cari
               </button>
               <button
                 type="button"
                 onClick={() => onAskTutor(searchInput.trim() || undefined)}
-                className="flex-[2] sm:flex-none h-11 px-4 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-[0_4px_14px_rgba(99,102,241,0.3)] flex items-center justify-center gap-2 transition-opacity cursor-pointer whitespace-nowrap"
+                className="h-11 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-[0_4px_14px_rgba(99,102,241,0.3)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
               >
                 <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
-                <span>Tanya Smart Tutor AI</span>
+                <span className="truncate">Tanya Smart Tutor AI</span>
               </button>
             </div>
           </form>
@@ -408,13 +406,11 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({
               })}
             </div>
 
-            <div className="flex items-center gap-2 text-[13px]">
+            <div className="flex items-center justify-between sm:justify-start gap-2 text-[13px] shrink-0">
               <span className="text-slate-500">Urutkan:</span>
               <select
                 value={sortBy}
-                onChange={(e) =>
-                  setSortBy(e.target.value as 'Terpopuler' | 'Terbaru' | 'Rating Tertinggi')
-                }
+                onChange={(e) => setSortBy(e.target.value)}
                 className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-700 focus:outline-none focus:border-[#2563EB] cursor-pointer"
               >
                 <option value="Terpopuler">Terpopuler</option>

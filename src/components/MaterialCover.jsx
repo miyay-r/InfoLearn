@@ -1,15 +1,6 @@
-import React from 'react';
 import { Play } from 'lucide-react';
-import { CoverVariant } from '../types/infolearn';
 
-interface MaterialCoverProps {
-  variant: CoverVariant;
-  title?: string;
-  subtitle?: string;
-  compact?: boolean;
-}
-
-export const MaterialCover: React.FC<MaterialCoverProps> = ({
+export const MaterialCover = ({
   variant,
   title,
   subtitle,

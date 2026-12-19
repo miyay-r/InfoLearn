@@ -1,16 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Sparkles } from 'lucide-react';
-import { LearningMaterial, MaterialFormat, PageId } from '../types/infolearn';
 import { HeroRobotIllustration } from '../components/HeroRobotIllustration';
 import { MaterialCard } from '../components/MaterialCard';
-
-interface BerandaPageProps {
-  materials: LearningMaterial[];
-  onNavigate: (page: PageId) => void;
-  onSearchKatalog: (query: string) => void;
-  onAskTutor: (prompt?: string) => void;
-  onOpenMaterial: (material: LearningMaterial) => void;
-}
 
 const POPULAR_TOPICS = [
   '#BasisData',
@@ -21,7 +12,7 @@ const POPULAR_TOPICS = [
   '#RekayasaPerangkatLunak',
 ];
 
-const CATEGORY_TABS: Array<'Semua' | MaterialFormat> = [
+const CATEGORY_TABS = [
   'Semua',
   'Buku',
   'Jurnal Ilmiah',
@@ -29,7 +20,7 @@ const CATEGORY_TABS: Array<'Semua' | MaterialFormat> = [
   'Video Tutorial',
 ];
 
-export const BerandaPage: React.FC<BerandaPageProps> = ({
+export const BerandaPage = ({
   materials,
   onNavigate,
   onSearchKatalog,
@@ -37,7 +28,7 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
   onOpenMaterial,
 }) => {
   const [heroQuery, setHeroQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<'Semua' | MaterialFormat>('Semua');
+  const [activeTab, setActiveTab] = useState('Semua');
 
   const filteredPopular =
     activeTab === 'Semua'
@@ -45,7 +36,7 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
       : materials.filter((item) => item.format === activeTab).slice(0, 4);
 
   return (
-    <main className="pb-20 sm:pb-16">
+    <main className="pb-24 sm:pb-16">
       {/* Hero Section with subtle right-side grid */}
       <section className="relative overflow-hidden border-b border-slate-100/80 bg-gradient-to-b from-white/70 to-[#F7F9FC]">
         {/* Right-side faint blueprint grid */}
@@ -86,14 +77,14 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
                     value={heroQuery}
                     onChange={(e) => setHeroQuery(e.target.value)}
                     placeholder="Cari topik, buku, jurnal, atau tutorial informatika..."
-                    className="w-full bg-transparent text-[13.5px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full bg-transparent text-base sm:text-[14px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                 </div>
 
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 shrink-0">
+                <div className="grid grid-cols-[auto_1fr] sm:flex items-center gap-2.5 sm:gap-3 shrink-0">
                   <button
                     type="submit"
-                    className="flex-1 sm:flex-none h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-sm transition-colors cursor-pointer"
+                    className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-sm transition-colors cursor-pointer"
                   >
                     Cari
                   </button>
@@ -101,10 +92,10 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onAskTutor(heroQuery.trim() || undefined)}
-                    className="flex-[2] sm:flex-none h-11 sm:h-12 px-4 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-[0_6px_18px_rgba(99,102,241,0.32)] flex items-center justify-center gap-2 transition-opacity cursor-pointer whitespace-nowrap"
+                    className="h-11 sm:h-12 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-[0_6px_18px_rgba(99,102,241,0.32)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
                   >
                     <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
-                    <span>Tanya Smart Tutor AI</span>
+                    <span className="truncate">Tanya Smart Tutor AI</span>
                   </button>
                 </div>
               </form>
@@ -212,10 +203,11 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
       <button
         type="button"
         onClick={() => onNavigate('tutor')}
-        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-6 z-40 bg-white border border-slate-200/90 shadow-[0_6px_24px_rgba(15,23,42,0.12)] hover:border-indigo-300 hover:shadow-[0_8px_28px_rgba(99,102,241,0.2)] rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-slate-800 transition-all cursor-pointer"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-6 z-40 bg-white border border-slate-200/90 shadow-[0_6px_24px_rgba(15,23,42,0.14)] hover:border-indigo-300 hover:shadow-[0_8px_28px_rgba(99,102,241,0.2)] rounded-full px-3.5 py-2.5 sm:px-4 flex items-center gap-2 text-[12.5px] sm:text-[13px] font-semibold text-slate-800 transition-all cursor-pointer"
       >
         <Sparkles className="w-4 h-4 text-[#7C3AED] fill-[#7C3AED]/20 shrink-0" />
-        <span>Tanya Smart Tutor AI (Online)</span>
+        <span className="sm:hidden">Tanya Smart Tutor AI</span>
+        <span className="hidden sm:inline">Tanya Smart Tutor AI (Online)</span>
       </button>
     </main>
   );

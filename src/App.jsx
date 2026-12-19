@@ -1,11 +1,4 @@
 import { useState } from 'react';
-import {
-  AdminPageId,
-  AuthScreen,
-  LearningMaterial,
-  PageId,
-  UserRole,
-} from './types/infolearn';
 import { LEARNING_MATERIALS } from './data/mockMaterials';
 import { Navbar } from './components/Navbar';
 import { AdminLayout } from './components/AdminLayout';
@@ -22,17 +15,17 @@ import { AdminVideosPage } from './pages/AdminVideosPage';
 import { AdminReportsPage } from './pages/AdminReportsPage';
 
 export default function App() {
-  const [authScreen, setAuthScreen] = useState<AuthScreen>('login');
-  const [userRole, setUserRole] = useState<UserRole>('student');
+  const [authScreen, setAuthScreen] = useState('login');
+  const [userRole, setUserRole] = useState('student');
   const [userEmail, setUserEmail] = useState('mahasiswa@infolearn.id');
-  const [loginPreferredRole, setLoginPreferredRole] = useState<UserRole>('student');
+  const [loginPreferredRole, setLoginPreferredRole] = useState('student');
 
   // Student Portal state
-  const [activePage, setActivePage] = useState<PageId>('beranda');
+  const [activePage, setActivePage] = useState('beranda');
   const [globalSearch, setGlobalSearch] = useState('');
   const [katalogSearchQuery, setKatalogSearchQuery] = useState('');
-  const [pendingTutorPrompt, setPendingTutorPrompt] = useState<string | undefined>(undefined);
-  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([
+  const [pendingTutorPrompt, setPendingTutorPrompt] = useState(undefined);
+  const [bookmarkedIds, setBookmarkedIds] = useState([
     'sistem-basis-data',
     'tutorial-struktur-data-python',
     'ml-deteksi-anomali',
@@ -44,10 +37,10 @@ export default function App() {
   ]);
 
   // Admin Panel state
-  const [adminPage, setAdminPage] = useState<AdminPageId>('dasbor');
+  const [adminPage, setAdminPage] = useState('dasbor');
   const [adminSearch, setAdminSearch] = useState('');
 
-  const handleLogin = (role: UserRole, email: string) => {
+  const handleLogin = (role, email) => {
     setUserRole(role);
     setUserEmail(email);
     if (role === 'admin') {
@@ -62,30 +55,30 @@ export default function App() {
     setAuthScreen('logout');
   };
 
-  const handleBackToLogin = (preferredRole?: UserRole) => {
+  const handleBackToLogin = (preferredRole) => {
     setLoginPreferredRole(preferredRole || userRole);
     setAuthScreen('login');
   };
 
-  const handleToggleBookmark = (id: string) => {
+  const handleToggleBookmark = (id) => {
     setBookmarkedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
-  const handleSearchKatalog = (query: string) => {
+  const handleSearchKatalog = (query) => {
     setKatalogSearchQuery(query);
     setActivePage('katalog');
   };
 
-  const handleAskTutor = (prompt?: string) => {
+  const handleAskTutor = (prompt) => {
     if (prompt) {
       setPendingTutorPrompt(prompt);
     }
     setActivePage('tutor');
   };
 
-  const handleOpenMaterial = (material: LearningMaterial) => {
+  const handleOpenMaterial = (material) => {
     if (material.format === 'Video Tutorial') {
       setActivePage('video');
     } else {
