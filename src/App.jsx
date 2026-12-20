@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LEARNING_MATERIALS } from './data/mockMaterials';
 import { Navbar } from './components/Navbar';
 import { AdminLayout } from './components/AdminLayout';
+import { LoginLoadingScreen } from './components/LoginLoadingScreen';
 import { LoginPage } from './pages/LoginPage';
 import { LogoutPage } from './pages/LogoutPage';
 import { BerandaPage } from './pages/BerandaPage';
@@ -14,14 +15,139 @@ import { AdminReferencesPage } from './pages/AdminReferencesPage';
 import { AdminVideosPage } from './pages/AdminVideosPage';
 import { AdminReportsPage } from './pages/AdminReportsPage';
 
+const SESSION_KEY = 'infolearn_session';
+const LOGIN_LOADING_MS = 2100;
+
+const STUDENT_PAGE_PATHS = {
+  beranda: '/',
+  katalog: '/katalog',
+  video: '/video-tutorial',
+  tutor: '/smart-tutor',
+  koleksi: '/koleksi',
+};
+
+const STUDENT_PATH_PAGES = {
+  '/': 'beranda',
+  '/katalog': 'katalog',
+  '/video-tutorial': 'video',
+  '/smart-tutor': 'tutor',
+  '/koleksi': 'koleksi',
+};
+
+const ADMIN_PAGE_PATHS = {
+  dasbor: '/admin',
+  referensi: '/admin/referensi',
+  video: '/admin/video',
+  laporan: '/admin/laporan',
+};
+
+const ADMIN_PATH_PAGES = {
+  '/admin': 'dasbor',
+  '/admin/referensi': 'referensi',
+  '/admin/video': 'video',
+  '/admin/laporan': 'laporan',
+};
+
+function normalizePath(pathname) {
+  if (!pathname || pathname === '/') return '/';
+  const trimmed = pathname.replace(/\/+$/, '');
+  return trimmed || '/';
+}
+
+function readStoredSession() {
+  try {
+    const raw = window.localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      (parsed.role === 'student' || parsed.role === 'admin') &&
+      typeof parsed.email === 'string' &&
+      parsed.email.trim()
+    ) {
+      return { role: parsed.role, email: parsed.email.trim() };
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+}
+
+function saveSession(role, email) {
+  try {
+    window.localStorage.setItem(SESSION_KEY, JSON.stringify({ role, email }));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+function clearSession() {
+  try {
+    window.localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Ignore storage remove errors
+  }
+}
+
+function navigateBrowserUrl(targetPath, replace = false) {
+  const current = normalizePath(window.location.pathname);
+  if (current === targetPath) return;
+  if (replace) {
+    window.history.replaceState({}, '', targetPath);
+  } else {
+    window.history.pushState({}, '', targetPath);
+  }
+}
+
+function getInitialRouteState() {
+  const path = normalizePath(window.location.pathname);
+  const session = readStoredSession();
+
+  if (session) {
+    if (session.role === 'admin') {
+      const adminPage = ADMIN_PATH_PAGES[path] || 'dasbor';
+      return {
+        authScreen: 'app',
+        userRole: 'admin',
+        userEmail: session.email,
+        activePage: 'beranda',
+        adminPage,
+      };
+    }
+
+    const studentPage = STUDENT_PATH_PAGES[path] || 'beranda';
+    return {
+      authScreen: 'app',
+      userRole: 'student',
+      userEmail: session.email,
+      activePage: studentPage,
+      adminPage: 'dasbor',
+    };
+  }
+
+  return {
+    authScreen: path === '/logout' ? 'logout' : 'login',
+    userRole: 'student',
+    userEmail: '',
+    activePage: 'beranda',
+    adminPage: 'dasbor',
+  };
+}
+
 export default function App() {
-  const [authScreen, setAuthScreen] = useState('login');
-  const [userRole, setUserRole] = useState('student');
-  const [userEmail, setUserEmail] = useState('mahasiswa@infolearn.id');
-  const [loginPreferredRole, setLoginPreferredRole] = useState('student');
+  const initialStateRef = useRef(null);
+  if (!initialStateRef.current) {
+    initialStateRef.current = getInitialRouteState();
+  }
+  const init = initialStateRef.current;
+
+  const [authScreen, setAuthScreen] = useState(init.authScreen);
+  const [userRole, setUserRole] = useState(init.userRole);
+  const [userEmail, setUserEmail] = useState(init.userEmail);
+  const [loginPreferredRole, setLoginPreferredRole] = useState(init.userRole);
 
   // Student Portal state
-  const [activePage, setActivePage] = useState('beranda');
+  const [activePage, setActivePage] = useState(init.activePage);
   const [globalSearch, setGlobalSearch] = useState('');
   const [katalogSearchQuery, setKatalogSearchQuery] = useState('');
   const [pendingTutorPrompt, setPendingTutorPrompt] = useState(undefined);
@@ -37,27 +163,133 @@ export default function App() {
   ]);
 
   // Admin Panel state
-  const [adminPage, setAdminPage] = useState('dasbor');
+  const [adminPage, setAdminPage] = useState(init.adminPage);
   const [adminSearch, setAdminSearch] = useState('');
 
+  const loadingTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (loadingTimerRef.current) {
+        clearTimeout(loadingTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Ensure initial browser URL matches the resolved screen/page
+  useEffect(() => {
+    if (authScreen === 'login') {
+      navigateBrowserUrl('/login', true);
+    } else if (authScreen === 'logout') {
+      navigateBrowserUrl('/logout', true);
+    } else if (authScreen === 'app') {
+      if (userRole === 'admin') {
+        navigateBrowserUrl(ADMIN_PAGE_PATHS[adminPage] || '/admin', true);
+      } else {
+        navigateBrowserUrl(STUDENT_PAGE_PATHS[activePage] || '/', true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Handle browser Back / Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = normalizePath(window.location.pathname);
+      const session = readStoredSession();
+
+      if (loadingTimerRef.current) {
+        clearTimeout(loadingTimerRef.current);
+        loadingTimerRef.current = null;
+      }
+
+      if (!session) {
+        if (path === '/logout') {
+          setAuthScreen('logout');
+        } else {
+          setAuthScreen('login');
+          navigateBrowserUrl('/login', true);
+        }
+        return;
+      }
+
+      setUserRole(session.role);
+      setUserEmail(session.email);
+      setAuthScreen('app');
+
+      if (session.role === 'admin') {
+        const nextAdminPage = ADMIN_PATH_PAGES[path] || 'dasbor';
+        setAdminPage(nextAdminPage);
+        if (!ADMIN_PATH_PAGES[path]) {
+          navigateBrowserUrl('/admin', true);
+        }
+      } else {
+        const nextStudentPage = STUDENT_PATH_PAGES[path] || 'beranda';
+        setActivePage(nextStudentPage);
+        if (!STUDENT_PATH_PAGES[path]) {
+          navigateBrowserUrl('/', true);
+        }
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateStudent = useCallback((pageId) => {
+    const nextPath = STUDENT_PAGE_PATHS[pageId] || '/';
+    setActivePage(pageId);
+    navigateBrowserUrl(nextPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigateAdmin = useCallback((pageId) => {
+    const nextPath = ADMIN_PAGE_PATHS[pageId] || '/admin';
+    setAdminPage(pageId);
+    navigateBrowserUrl(nextPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleLogin = (role, email) => {
+    if (loadingTimerRef.current) {
+      clearTimeout(loadingTimerRef.current);
+    }
+
     setUserRole(role);
     setUserEmail(email);
-    if (role === 'admin') {
-      setAdminPage('dasbor');
-    } else {
-      setActivePage('beranda');
-    }
-    setAuthScreen('app');
+    saveSession(role, email);
+    setAuthScreen('loading');
+
+    loadingTimerRef.current = setTimeout(() => {
+      loadingTimerRef.current = null;
+      if (role === 'admin') {
+        setAdminPage('dasbor');
+        navigateBrowserUrl('/admin', true);
+      } else {
+        setActivePage('beranda');
+        navigateBrowserUrl('/', true);
+      }
+      setAuthScreen('app');
+      window.scrollTo({ top: 0 });
+    }, LOGIN_LOADING_MS);
   };
 
   const handleLogout = () => {
+    if (loadingTimerRef.current) {
+      clearTimeout(loadingTimerRef.current);
+      loadingTimerRef.current = null;
+    }
+    clearSession();
     setAuthScreen('logout');
+    navigateBrowserUrl('/logout');
+    window.scrollTo({ top: 0 });
   };
 
   const handleBackToLogin = (preferredRole) => {
     setLoginPreferredRole(preferredRole || userRole);
     setAuthScreen('login');
+    navigateBrowserUrl('/login');
+    window.scrollTo({ top: 0 });
   };
 
   const handleToggleBookmark = (id) => {
@@ -68,27 +300,31 @@ export default function App() {
 
   const handleSearchKatalog = (query) => {
     setKatalogSearchQuery(query);
-    setActivePage('katalog');
+    navigateStudent('katalog');
   };
 
   const handleAskTutor = (prompt) => {
     if (prompt) {
       setPendingTutorPrompt(prompt);
     }
-    setActivePage('tutor');
+    navigateStudent('tutor');
   };
 
   const handleOpenMaterial = (material) => {
     if (material.format === 'Video Tutorial') {
-      setActivePage('video');
+      navigateStudent('video');
     } else {
       setKatalogSearchQuery('');
-      setActivePage('katalog');
+      navigateStudent('katalog');
     }
   };
 
   if (authScreen === 'login') {
     return <LoginPage initialRole={loginPreferredRole} onLogin={handleLogin} />;
+  }
+
+  if (authScreen === 'loading') {
+    return <LoginLoadingScreen role={userRole} email={userEmail} />;
   }
 
   if (authScreen === 'logout') {
@@ -105,7 +341,7 @@ export default function App() {
     return (
       <AdminLayout
         activePage={adminPage}
-        onNavigate={setAdminPage}
+        onNavigate={navigateAdmin}
         adminEmail={userEmail}
         searchQuery={adminSearch}
         onSearchChange={setAdminSearch}
@@ -123,7 +359,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F7F9FC] text-slate-900">
       <Navbar
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={navigateStudent}
         searchQuery={globalSearch}
         onSearchChange={setGlobalSearch}
         onSearchSubmit={(query) => handleSearchKatalog(query)}
@@ -135,7 +371,7 @@ export default function App() {
       {activePage === 'beranda' && (
         <BerandaPage
           materials={LEARNING_MATERIALS}
-          onNavigate={setActivePage}
+          onNavigate={navigateStudent}
           onSearchKatalog={handleSearchKatalog}
           onAskTutor={handleAskTutor}
           onOpenMaterial={handleOpenMaterial}
@@ -148,7 +384,7 @@ export default function App() {
           initialSearchQuery={katalogSearchQuery}
           bookmarkedIds={bookmarkedIds}
           onToggleBookmark={handleToggleBookmark}
-          onNavigate={setActivePage}
+          onNavigate={navigateStudent}
           onAskTutor={handleAskTutor}
           onOpenMaterial={handleOpenMaterial}
         />
@@ -158,7 +394,7 @@ export default function App() {
         <VideoTutorialPage
           isFavorite={bookmarkedIds.includes('tutorial-struktur-data-python')}
           onToggleFavorite={() => handleToggleBookmark('tutorial-struktur-data-python')}
-          onNavigate={setActivePage}
+          onNavigate={navigateStudent}
           onAskTutor={handleAskTutor}
         />
       )}
@@ -167,7 +403,7 @@ export default function App() {
         <SmartTutorPage
           pendingPrompt={pendingTutorPrompt}
           onConsumePendingPrompt={() => setPendingTutorPrompt(undefined)}
-          onNavigate={setActivePage}
+          onNavigate={navigateStudent}
         />
       )}
 
@@ -175,7 +411,7 @@ export default function App() {
         <KoleksiPage
           bookmarkedIds={bookmarkedIds}
           onToggleBookmark={handleToggleBookmark}
-          onNavigate={setActivePage}
+          onNavigate={navigateStudent}
         />
       )}
     </div>

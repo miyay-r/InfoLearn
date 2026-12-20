@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 
-export const HeroRobotIllustration = () => {
+export const HeroRobotIllustration = ({ variant = 'default' }) => {
+  const isLoading = variant === 'loading';
   const [isExcited, setIsExcited] = useState(false);
   const timerRef = useRef(null);
   const uid = useId().replace(/:/g, '');
@@ -17,6 +18,7 @@ export const HeroRobotIllustration = () => {
   }, []);
 
   const handleCheer = () => {
+    if (isLoading) return;
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
@@ -30,16 +32,10 @@ export const HeroRobotIllustration = () => {
     });
   };
 
-  return (
-    <button
-      type="button"
-      onClick={handleCheer}
-      aria-label="Maskot robot InfoLearn, klik untuk menyapa"
-      title="Klik robot untuk menyapa"
-      className={`robot-mascot-trigger ${
-        isExcited ? 'is-excited' : ''
-      } relative w-[240px] h-[220px] sm:w-[270px] sm:h-[240px] flex items-center justify-center select-none cursor-pointer bg-transparent border-0 p-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 focus-visible:ring-offset-2`}
-    >
+  const showHappyFace = isLoading || isExcited;
+
+  const svgContent = (
+    <>
       {/* Soft radial glow */}
       <div className="robot-glow absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18)_0%,rgba(99,102,241,0.08)_55%,transparent_75%)] pointer-events-none" />
 
@@ -83,7 +79,7 @@ export const HeroRobotIllustration = () => {
           <line x1="194" y1="68" x2="212" y2="68" stroke="#CBD5E1" strokeWidth="2.5" strokeLinecap="round" />
         </g>
 
-        {/* Subtle click-reaction sparkle accents */}
+        {/* Subtle click-reaction / loading sparkle accents */}
         <g className="robot-sparkle" opacity="0">
           <path
             d="M84 44 L86.5 37 L89 44 L96 46.5 L89 49 L86.5 56 L84 49 L77 46.5 Z"
@@ -120,7 +116,7 @@ export const HeroRobotIllustration = () => {
               />
             </g>
 
-            {/* Right Arm (friendly wave, faster on hover/click) */}
+            {/* Right Arm (friendly wave, faster on hover/click/loading) */}
             <g className="robot-arm-right">
               <rect
                 x="167"
@@ -171,8 +167,8 @@ export const HeroRobotIllustration = () => {
               {/* Visor */}
               <rect x="93" y="64" width="74" height="40" rx="16" fill={`url(#${visorGradId})`} stroke="#60A5FA" strokeWidth="1.5" />
 
-              {/* Eyes: natural blink idle, happy arcs when clicked */}
-              {isExcited ? (
+              {/* Eyes: natural blink idle, happy arcs when clicked or loading */}
+              {showHappyFace ? (
                 <g>
                   <path d="M106 86 Q113.5 76 121 86" stroke="#38BDF8" strokeWidth="3.2" strokeLinecap="round" />
                   <path d="M139 86 Q146.5 76 154 86" stroke="#38BDF8" strokeWidth="3.2" strokeLinecap="round" />
@@ -190,14 +186,14 @@ export const HeroRobotIllustration = () => {
                 </g>
               )}
 
-              {/* Smile widens cheerfully on click */}
+              {/* Smile widens cheerfully on click or loading */}
               <path
                 d={
-                  isExcited
+                  showHappyFace
                     ? 'M120 93 C125 99.5 135 99.5 140 93'
                     : 'M123 94 C126 97.5 134 97.5 137 94'
                 }
-                stroke={isExcited ? '#93C5FD' : '#60A5FA'}
+                stroke={showHappyFace ? '#93C5FD' : '#60A5FA'}
                 strokeWidth="2.1"
                 strokeLinecap="round"
               />
@@ -205,6 +201,32 @@ export const HeroRobotIllustration = () => {
           </g>
         </g>
       </svg>
+    </>
+  );
+
+  if (isLoading) {
+    return (
+      <div
+        role="img"
+        aria-label="Robot InfoLearn sedang melambaikan tangan menyambut Anda"
+        className="robot-mascot-loading relative w-[240px] h-[220px] sm:w-[270px] sm:h-[240px] flex items-center justify-center select-none"
+      >
+        {svgContent}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleCheer}
+      aria-label="Maskot robot InfoLearn, klik untuk menyapa"
+      title="Klik robot untuk menyapa"
+      className={`robot-mascot-trigger ${
+        isExcited ? 'is-excited' : ''
+      } relative w-[240px] h-[220px] sm:w-[270px] sm:h-[240px] flex items-center justify-center select-none cursor-pointer bg-transparent border-0 p-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 focus-visible:ring-offset-2`}
+    >
+      {svgContent}
     </button>
   );
 };

@@ -18,23 +18,29 @@ export const LoginPage = ({
   onLogin,
 }) => {
   const [selectedRole, setSelectedRole] = useState(initialRole);
-  const [email, setEmail] = useState(
-    initialRole === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id'
-  );
-  const [password, setPassword] = useState('••••••••••••');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSelectRole = (role) => {
     setSelectedRole(role);
-    setEmail(role === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id');
+    setErrorMsg('');
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin(
-      selectedRole,
-      email.trim() || (selectedRole === 'admin' ? 'admin@infolearn.id' : 'mahasiswa@infolearn.id')
-    );
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !trimmedEmail.includes('@')) {
+      setErrorMsg('Silakan masukkan alamat email yang valid.');
+      return;
+    }
+    if (!password.trim()) {
+      setErrorMsg('Silakan masukkan kata sandi Anda.');
+      return;
+    }
+    setErrorMsg('');
+    onLogin(selectedRole, trimmedEmail);
   };
 
   return (
@@ -251,9 +257,17 @@ export const LoginPage = ({
                   <input
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@infolearn.id"
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder={
+                      selectedRole === 'admin'
+                        ? 'Masukkan email admin Anda'
+                        : 'Masukkan email mahasiswa Anda'
+                    }
                     className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                 </div>
@@ -276,9 +290,13 @@ export const LoginPage = ({
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
+                    autoComplete="current-password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Masukkan kata sandi"
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="Masukkan kata sandi Anda"
                     className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                   <button
@@ -295,6 +313,15 @@ export const LoginPage = ({
                   </button>
                 </div>
               </div>
+
+              {errorMsg && (
+                <p
+                  role="alert"
+                  className="text-[12.5px] font-medium text-red-600 bg-red-50 border border-red-200/80 rounded-xl px-3 py-2"
+                >
+                  {errorMsg}
+                </p>
+              )}
 
               <button
                 type="submit"
