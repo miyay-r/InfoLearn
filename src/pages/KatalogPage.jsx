@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { MaterialCard } from '../components/MaterialCard';
+import { LiteraturePreviewModal } from '../components/LiteraturePreviewModal';
 
 const FORMAT_OPTIONS = [
   'Semua Format',
@@ -34,7 +35,9 @@ export const KatalogPage = ({
   onToggleBookmark,
   onNavigate,
   onAskTutor,
-  onOpenMaterial,
+  selectedMaterialId,
+  onSelectMaterial,
+  onCloseMaterial,
 }) => {
   const [searchInput, setSearchInput] = useState(initialSearchQuery);
   const [selectedFormats, setSelectedFormats] = useState(['Semua Format']);
@@ -439,7 +442,7 @@ export const KatalogPage = ({
                   variant="katalog"
                   isBookmarked={bookmarkedIds.includes(item.id)}
                   onToggleBookmark={onToggleBookmark}
-                  onOpenMaterial={onOpenMaterial}
+                  onOpenMaterial={(mat) => onSelectMaterial?.(mat.id)}
                 />
               ))}
             </div>
@@ -509,6 +512,12 @@ export const KatalogPage = ({
           </div>
         </div>
       </div>
+
+      {/* Document Preview Modal */}
+      <LiteraturePreviewModal
+        material={materials.find((m) => m.id === selectedMaterialId) || null}
+        onClose={onCloseMaterial}
+      />
     </main>
   );
 };

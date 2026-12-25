@@ -6,11 +6,118 @@ export const MaterialCover = ({
   subtitle,
   compact = false,
 }) => {
-  // 1. Video Tutorial covers (full-bleed dark navy card thumbnail)
+  // 1. Video Tutorial covers (full-bleed dark card thumbnail)
   if (variant.startsWith('video-')) {
-    const isAgile = variant === 'video-agile';
+    const videoThemes = {
+      'video-agile': 'from-[#0F274A] via-[#1B4274] to-[#2563EB]',
+      'video-db': 'from-[#0C2540] via-[#123A61] to-[#0369A1]',
+      'video-ml': 'from-[#17203F] via-[#1E3A5F] to-[#0F766E]',
+      'video-micro': 'from-[#1B1F3B] via-[#312E81] to-[#1D4ED8]',
+      'video-dsa': 'from-[#0F274A] via-[#1D4ED8] to-[#0284C7]',
+      'video-iot': 'from-[#0B2233] via-[#134E4A] to-[#0F766E]',
+      'video-cnn': 'from-[#1E1B4B] via-[#3730A3] to-[#2563EB]',
+      'video-sql': 'from-[#0C2540] via-[#1E40AF] to-[#0284C7]',
+    };
+    const gradientClass = videoThemes[variant] || 'from-[#0F274A] via-[#173A6A] to-[#1E4B85]';
+
+    const renderVideoEmblem = () => {
+      const cls = compact ? 'w-7 h-7' : 'w-9 h-9';
+      if (variant === 'video-agile') {
+        return (
+          <svg viewBox="0 0 40 40" className={cls} fill="none">
+            <circle cx="20" cy="20" r="12" stroke="#60A5FA" strokeWidth="2.4" strokeDasharray="52 16" />
+            <path d="M27 10L32 12L29 17" fill="#60A5FA" />
+            <circle cx="20" cy="20" r="4" fill="#93C5FD" />
+          </svg>
+        );
+      }
+      if (variant === 'video-db' || variant === 'video-sql') {
+        return (
+          <svg viewBox="0 0 44 40" className={cls} fill="none">
+            <ellipse cx="22" cy="10" rx="13" ry="4.5" fill="#7DD3FC" />
+            <path d="M9 10v8c0 2.5 5.8 4.5 13 4.5S35 20.5 35 18v-8" fill="#38BDF8" fillOpacity="0.65" />
+            <path d="M9 18v8c0 2.5 5.8 4.5 13 4.5S35 28.5 35 26v-8" fill="#0284C7" fillOpacity="0.85" />
+            <ellipse cx="22" cy="10" rx="13" ry="4.5" stroke="#BAE6FD" strokeWidth="1" />
+          </svg>
+        );
+      }
+      if (variant === 'video-ml') {
+        return (
+          <svg viewBox="0 0 44 40" className={cls} fill="none">
+            <line x1="10" y1="12" x2="22" y2="20" stroke="#5EEAD4" strokeWidth="1.6" />
+            <line x1="10" y1="28" x2="22" y2="20" stroke="#5EEAD4" strokeWidth="1.6" />
+            <line x1="22" y1="20" x2="34" y2="12" stroke="#93C5FD" strokeWidth="1.6" />
+            <line x1="22" y1="20" x2="34" y2="28" stroke="#93C5FD" strokeWidth="1.6" />
+            <circle cx="10" cy="12" r="4" fill="#2DD4BF" />
+            <circle cx="10" cy="28" r="4" fill="#38BDF8" />
+            <circle cx="22" cy="20" r="4.8" fill="#FDE047" />
+            <circle cx="34" cy="12" r="4" fill="#60A5FA" />
+            <circle cx="34" cy="28" r="4" fill="#2DD4BF" />
+          </svg>
+        );
+      }
+      if (variant === 'video-micro') {
+        return (
+          <svg viewBox="0 0 44 40" className={cls} fill="none">
+            <line x1="12" y1="14" x2="22" y2="20" stroke="#93C5FD" strokeWidth="1.5" />
+            <line x1="32" y1="14" x2="22" y2="20" stroke="#93C5FD" strokeWidth="1.5" />
+            <line x1="22" y1="20" x2="22" y2="30" stroke="#93C5FD" strokeWidth="1.5" />
+            <rect x="6" y="7" width="12" height="10" rx="2.5" fill="#60A5FA" />
+            <rect x="26" y="7" width="12" height="10" rx="2.5" fill="#818CF8" />
+            <rect x="16" y="24" width="12" height="10" rx="2.5" fill="#38BDF8" />
+          </svg>
+        );
+      }
+      if (variant === 'video-dsa') {
+        return (
+          <svg viewBox="0 0 48 40" className={cls} fill="none">
+            <line x1="24" y1="9" x2="12" y2="21" stroke="#7DD3FC" strokeWidth="1.6" />
+            <line x1="24" y1="9" x2="36" y2="21" stroke="#7DD3FC" strokeWidth="1.6" />
+            <line x1="12" y1="21" x2="7" y2="32" stroke="#7DD3FC" strokeWidth="1.6" />
+            <line x1="12" y1="21" x2="17" y2="32" stroke="#7DD3FC" strokeWidth="1.6" />
+            <circle cx="24" cy="9" r="4.2" fill="#38BDF8" />
+            <circle cx="12" cy="21" r="3.6" fill="#60A5FA" />
+            <circle cx="36" cy="21" r="3.6" fill="#FBBF24" />
+            <circle cx="7" cy="32" r="3" fill="#93C5FD" />
+            <circle cx="17" cy="32" r="3" fill="#93C5FD" />
+          </svg>
+        );
+      }
+      if (variant === 'video-iot') {
+        return (
+          <svg viewBox="0 0 40 40" className={cls} fill="none">
+            <path d="M20 6L8 11v8c0 7.5 5.1 13.5 12 15 6.9-1.5 12-7.5 12-15v-8L20 6z" stroke="#5EEAD4" strokeWidth="2.2" fill="#0F766E" fillOpacity="0.45" />
+            <circle cx="20" cy="20" r="4.2" fill="#99F6E4" />
+          </svg>
+        );
+      }
+      if (variant === 'video-cnn') {
+        return (
+          <svg viewBox="0 0 40 40" className={cls} fill="none">
+            <path d="M8 14V9h5M27 9h5v5M32 26v5h-5M13 31H8v-5" stroke="#93C5FD" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="20" cy="18" r="5" stroke="#38BDF8" strokeWidth="2" />
+            <path d="M13 28c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        );
+      }
+      return (
+        <svg viewBox="0 0 48 48" className={compact ? 'w-7 h-7' : 'w-10 h-10'}>
+          <path
+            d="M23.8 6c-7.5 0-7 3.2-7 3.2v3.4h7.2v1H14s-4.8-.5-4.8 7 4.2 7.2 4.2 7.2h2.5v-3.5s-.1-4.2 4.1-4.2h7.1s4 .1 4-3.9V9.9S31.7 6 23.8 6zm-4 2.3a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"
+            fill="#38BDF8"
+          />
+          <path
+            d="M24.2 42c7.5 0 7-3.2 7-3.2v-3.4H24v-1h10s4.8.5 4.8-7-4.2-7.2-4.2-7.2h-2.5v3.5s.1 4.2-4.1 4.2h-7.1s-4-.1-4 3.9v6.3S16.3 42 24.2 42zm4-2.3a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6z"
+            fill="#FACC15"
+          />
+        </svg>
+      );
+    };
+
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#0F274A] via-[#173A6A] to-[#1E4B85] relative overflow-hidden flex items-center justify-between px-4 py-3 text-white select-none">
+      <div
+        className={`w-full h-full bg-gradient-to-br ${gradientClass} relative overflow-hidden flex items-center justify-between px-4 py-3 text-white select-none`}
+      >
         {/* Subtle technical grid */}
         <div
           className="absolute inset-0 opacity-15"
@@ -22,8 +129,8 @@ export const MaterialCover = ({
         />
         <div className={`relative z-10 ${compact ? 'max-w-[58%]' : 'max-w-[56%] pr-2'}`}>
           <p
-            className={`font-bold leading-snug tracking-tight text-white ${
-              compact ? 'text-[10.5px]' : 'text-[13px]'
+            className={`font-bold leading-snug tracking-tight text-white line-clamp-3 ${
+              compact ? 'text-[10.5px]' : 'text-[12.5px]'
             }`}
           >
             {title || 'Tutorial Python: Struktur Data & Algoritma'}
@@ -42,28 +149,10 @@ export const MaterialCover = ({
         {/* Right Technology Badge */}
         <div
           className={`relative z-10 rounded-xl bg-slate-900/65 border border-sky-300/25 flex items-center justify-center shrink-0 shadow-md ${
-            compact ? 'w-12 h-10' : 'w-[72px] h-[54px]'
+            compact ? 'w-12 h-10' : 'w-[68px] h-[52px]'
           }`}
         >
-          {isAgile ? (
-            <svg viewBox="0 0 40 40" className={compact ? 'w-7 h-7' : 'w-9 h-9'} fill="none">
-              <circle cx="20" cy="20" r="12" stroke="#60A5FA" strokeWidth="2.4" strokeDasharray="52 16" />
-              <path d="M27 10L32 12L29 17" fill="#60A5FA" />
-              <circle cx="20" cy="20" r="4" fill="#93C5FD" />
-            </svg>
-          ) : (
-            /* Python Emblem */
-            <svg viewBox="0 0 48 48" className={compact ? 'w-7 h-7' : 'w-10 h-10'}>
-              <path
-                d="M23.8 6c-7.5 0-7 3.2-7 3.2v3.4h7.2v1H14s-4.8-.5-4.8 7 4.2 7.2 4.2 7.2h2.5v-3.5s-.1-4.2 4.1-4.2h7.1s4 .1 4-3.9V9.9S31.7 6 23.8 6zm-4 2.3a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"
-                fill="#38BDF8"
-              />
-              <path
-                d="M24.2 42c7.5 0 7-3.2 7-3.2v-3.4H24v-1h10s4.8.5 4.8-7-4.2-7.2-4.2-7.2h-2.5v3.5s.1 4.2-4.1 4.2h-7.1s-4-.1-4 3.9v6.3S16.3 42 24.2 42zm4-2.3a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6z"
-                fill="#FACC15"
-              />
-            </svg>
-          )}
+          {renderVideoEmblem()}
         </div>
       </div>
     );

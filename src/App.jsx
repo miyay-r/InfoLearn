@@ -54,6 +54,15 @@ function normalizePath(pathname) {
   return trimmed || '/';
 }
 
+function readQueryParam(name) {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name) || '';
+  } catch {
+    return '';
+  }
+}
+
 function readStoredSession() {
   try {
     const raw = window.localStorage.getItem(SESSION_KEY);
@@ -90,7 +99,7 @@ function clearSession() {
 }
 
 function navigateBrowserUrl(targetPath, replace = false) {
-  const current = normalizePath(window.location.pathname);
+  const current = `${normalizePath(window.location.pathname)}${window.location.search}`;
   if (current === targetPath) return;
   if (replace) {
     window.history.replaceState({}, '', targetPath);
@@ -102,6 +111,8 @@ function navigateBrowserUrl(targetPath, replace = false) {
 function getInitialRouteState() {
   const path = normalizePath(window.location.pathname);
   const session = readStoredSession();
+  const initialMaterialId = readQueryParam('materi');
+  const initialVideoId = readQueryParam('video');
 
   if (session) {
     if (session.role === 'admin') {
@@ -112,6 +123,8 @@ function getInitialRouteState() {
         userEmail: session.email,
         activePage: 'beranda',
         adminPage,
+        selectedMaterialId: null,
+        selectedVideoId: '',
       };
     }
 
@@ -122,6 +135,8 @@ function getInitialRouteState() {
       userEmail: session.email,
       activePage: studentPage,
       adminPage: 'dasbor',
+      selectedMaterialId: studentPage === 'katalog' && initialMaterialId ? initialMaterialId : null,
+      selectedVideoId: studentPage === 'video' && initialVideoId ? initialVideoId : '',
     };
   }
 
@@ -131,6 +146,8 @@ function getInitialRouteState() {
     userEmail: '',
     activePage: 'beranda',
     adminPage: 'dasbor',
+    selectedMaterialId: null,
+    selectedVideoId: '',
   };
 }
 
@@ -150,6 +167,8 @@ export default function App() {
   const [activePage, setActivePage] = useState(init.activePage);
   const [globalSearch, setGlobalSearch] = useState('');
   const [katalogSearchQuery, setKatalogSearchQuery] = useState('');
+  const [selectedMaterialId, setSelectedMaterialId] = useState(init.selectedMaterialId);
+  const [selectedVideoId, setSelectedVideoId] = useState(init.selectedVideoId || null);
   const [pendingTutorPrompt, setPendingTutorPrompt] = useState(undefined);
   const [bookmarkedIds, setBookmarkedIds] = useState([
     'sistem-basis-data',
@@ -185,6 +204,10 @@ export default function App() {
     } else if (authScreen === 'app') {
       if (userRole === 'admin') {
         navigateBrowserUrl(ADMIN_PAGE_PATHS[adminPage] || '/admin', true);
+      } else if (activePage === 'katalog' && selectedMaterialId) {
+        navigateBrowserUrl(`/katalog?materi=${encodeURIComponent(selectedMaterialId)}`, true);
+      } else if (activePage === 'video' && selectedVideoId) {
+        navigateBrowserUrl(`/video-tutorial?video=${encodeURIComponent(selectedVideoId)}`, true);
       } else {
         navigateBrowserUrl(STUDENT_PAGE_PATHS[activePage] || '/', true);
       }
@@ -226,6 +249,8 @@ export default function App() {
       } else {
         const nextStudentPage = STUDENT_PATH_PAGES[path] || 'beranda';
         setActivePage(nextStudentPage);
+        setSelectedMaterialId(nextStudentPage === 'katalog' ? readQueryParam('materi') || null : null);
+        setSelectedVideoId(nextStudentPage === 'video' ? readQueryParam('video') || null : null);
         if (!STUDENT_PATH_PAGES[path]) {
           navigateBrowserUrl('/', true);
         }
@@ -239,6 +264,12 @@ export default function App() {
   const navigateStudent = useCallback((pageId) => {
     const nextPath = STUDENT_PAGE_PATHS[pageId] || '/';
     setActivePage(pageId);
+    if (pageId !== 'katalog') {
+      setSelectedMaterialId(null);
+    }
+    if (pageId === 'video') {
+      setSelectedVideoId(null);
+    }
     navigateBrowserUrl(nextPath);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -267,6 +298,7 @@ export default function App() {
         navigateBrowserUrl('/admin', true);
       } else {
         setActivePage('beranda');
+        setSelectedMaterialId(null);
         navigateBrowserUrl('/', true);
       }
       setAuthScreen('app');
@@ -280,6 +312,7 @@ export default function App() {
       loadingTimerRef.current = null;
     }
     clearSession();
+    setSelectedMaterialId(null);
     setAuthScreen('logout');
     navigateBrowserUrl('/logout');
     window.scrollTo({ top: 0 });
@@ -300,6 +333,7 @@ export default function App() {
 
   const handleSearchKatalog = (query) => {
     setKatalogSearchQuery(query);
+    setSelectedMaterialId(null);
     navigateStudent('katalog');
   };
 
@@ -310,12 +344,41 @@ export default function App() {
     navigateStudent('tutor');
   };
 
+  const handleSelectCatalogMaterial = useCallback((materialId) => {
+    setActivePage('katalog');
+    setSelectedMaterialId(materialId);
+    if (materialId) {
+      navigateBrowserUrl(`/katalog?materi=${encodeURIComponent(materialId)}`);
+    } else {
+      navigateBrowserUrl('/katalog');
+    }
+  }, []);
+
+  const handleCloseCatalogMaterial = useCallback(() => {
+    setSelectedMaterialId(null);
+    navigateBrowserUrl('/katalog', true);
+  }, []);
+
+  const handleSelectVideo = useCallback((videoId) => {
+    setSelectedVideoId(videoId);
+    setActivePage('video');
+    navigateBrowserUrl(`/video-tutorial?video=${encodeURIComponent(videoId)}`);
+  }, []);
+
+  const handleCloseVideo = useCallback(() => {
+    setSelectedVideoId(null);
+    setActivePage('video');
+    navigateBrowserUrl('/video-tutorial');
+  }, []);
+
   const handleOpenMaterial = (material) => {
     if (material.format === 'Video Tutorial') {
-      navigateStudent('video');
+      handleSelectVideo(material.id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setKatalogSearchQuery('');
-      navigateStudent('katalog');
+      handleSelectCatalogMaterial(material.id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -386,16 +449,26 @@ export default function App() {
           onToggleBookmark={handleToggleBookmark}
           onNavigate={navigateStudent}
           onAskTutor={handleAskTutor}
-          onOpenMaterial={handleOpenMaterial}
+          selectedMaterialId={selectedMaterialId}
+          onSelectMaterial={handleSelectCatalogMaterial}
+          onCloseMaterial={handleCloseCatalogMaterial}
         />
       )}
 
       {activePage === 'video' && (
         <VideoTutorialPage
-          isFavorite={bookmarkedIds.includes('tutorial-struktur-data-python')}
-          onToggleFavorite={() => handleToggleBookmark('tutorial-struktur-data-python')}
+          selectedVideoId={selectedVideoId}
+          onSelectVideo={handleSelectVideo}
+          onCloseVideo={handleCloseVideo}
+          bookmarkedIds={bookmarkedIds}
+          onToggleBookmark={handleToggleBookmark}
           onNavigate={navigateStudent}
           onAskTutor={handleAskTutor}
+          onOpenCatalogMaterial={(materialId) => {
+            setKatalogSearchQuery('');
+            handleSelectCatalogMaterial(materialId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
       )}
 
