@@ -63,34 +63,7 @@ function readQueryParam(name) {
   }
 }
 
-function readStoredSession() {
-  try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (
-      parsed &&
-      (parsed.role === 'student' || parsed.role === 'admin') &&
-      typeof parsed.email === 'string' &&
-      parsed.email.trim()
-    ) {
-      return { role: parsed.role, email: parsed.email.trim() };
-    }
-  } catch {
-    // Ignore storage read errors
-  }
-  return null;
-}
-
-function saveSession(role, email) {
-  try {
-    window.localStorage.setItem(SESSION_KEY, JSON.stringify({ role, email }));
-  } catch {
-    // Ignore storage write errors
-  }
-}
-
-function clearSession() {
+function clearLegacySession() {
   try {
     window.localStorage.removeItem(SESSION_KEY);
   } catch {
@@ -110,35 +83,7 @@ function navigateBrowserUrl(targetPath, replace = false) {
 
 function getInitialRouteState() {
   const path = normalizePath(window.location.pathname);
-  const session = readStoredSession();
-  const initialMaterialId = readQueryParam('materi');
-  const initialVideoId = readQueryParam('video');
-
-  if (session) {
-    if (session.role === 'admin') {
-      const adminPage = ADMIN_PATH_PAGES[path] || 'dasbor';
-      return {
-        authScreen: 'app',
-        userRole: 'admin',
-        userEmail: session.email,
-        activePage: 'beranda',
-        adminPage,
-        selectedMaterialId: null,
-        selectedVideoId: '',
-      };
-    }
-
-    const studentPage = STUDENT_PATH_PAGES[path] || 'beranda';
-    return {
-      authScreen: 'app',
-      userRole: 'student',
-      userEmail: session.email,
-      activePage: studentPage,
-      adminPage: 'dasbor',
-      selectedMaterialId: studentPage === 'katalog' && initialMaterialId ? initialMaterialId : null,
-      selectedVideoId: studentPage === 'video' && initialVideoId ? initialVideoId : '',
-    };
-  }
+  clearLegacySession();
 
   return {
     authScreen: path === '/logout' ? 'logout' : 'login',
@@ -186,6 +131,7 @@ export default function App() {
   const [adminSearch, setAdminSearch] = useState('');
 
   const loadingTimerRef = useRef(null);
+  const activeSessionRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -219,7 +165,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = normalizePath(window.location.pathname);
-      const session = readStoredSession();
+      const session = activeSessionRef.current;
 
       if (loadingTimerRef.current) {
         clearTimeout(loadingTimerRef.current);
@@ -286,9 +232,9 @@ export default function App() {
       clearTimeout(loadingTimerRef.current);
     }
 
+    activeSessionRef.current = { role, email };
     setUserRole(role);
     setUserEmail(email);
-    saveSession(role, email);
     setAuthScreen('loading');
 
     loadingTimerRef.current = setTimeout(() => {
@@ -299,6 +245,7 @@ export default function App() {
       } else {
         setActivePage('beranda');
         setSelectedMaterialId(null);
+        setSelectedVideoId(null);
         navigateBrowserUrl('/', true);
       }
       setAuthScreen('app');
@@ -311,8 +258,10 @@ export default function App() {
       clearTimeout(loadingTimerRef.current);
       loadingTimerRef.current = null;
     }
-    clearSession();
+    activeSessionRef.current = null;
+    clearLegacySession();
     setSelectedMaterialId(null);
+    setSelectedVideoId(null);
     setAuthScreen('logout');
     navigateBrowserUrl('/logout');
     window.scrollTo({ top: 0 });
