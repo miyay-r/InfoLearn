@@ -149,7 +149,7 @@ export const SmartTutorPage = ({
         />
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-4 sm:gap-5 items-stretch h-[calc(100dvh-124px)] min-h-[420px] sm:h-[calc(100dvh-140px)] lg:h-[calc(100vh-106px)] lg:min-h-[540px] relative">
+      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-4 sm:gap-5 items-stretch h-[calc(100dvh-132px)] min-h-[380px] sm:h-[calc(100dvh-140px)] lg:h-[calc(100vh-106px)] lg:min-h-[540px] relative">
         {/* Left Sidebar: Riwayat Percakapan (slide-over drawer on mobile/tablet, static on lg+) */}
         <aside
           className={`${
@@ -251,7 +251,7 @@ export const SmartTutorPage = ({
                 type="button"
                 onClick={() => setMobileHistoryOpen((p) => !p)}
                 aria-label="Riwayat Percakapan"
-                className="lg:hidden w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 shrink-0 cursor-pointer"
+                className="lg:hidden w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 shrink-0 cursor-pointer"
               >
                 <History className="w-4 h-4" />
               </button>
@@ -269,28 +269,31 @@ export const SmartTutorPage = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-4 text-[12.5px] text-slate-600 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-4 text-[12.5px] text-slate-600 shrink-0">
               <button
                 type="button"
                 onClick={handleClearChat}
-                className="flex items-center gap-1.5 p-1.5 sm:p-0 rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
                 title="Bersihkan Chat"
+                aria-label="Bersihkan Chat"
               >
                 <Eraser className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 <span className="hidden sm:inline">Bersihkan Chat</span>
               </button>
               <button
                 type="button"
-                className="flex items-center gap-1.5 p-1.5 sm:p-0 rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
                 title="Bagikan"
+                aria-label="Bagikan"
               >
                 <Share2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 <span className="hidden sm:inline">Bagikan</span>
               </button>
               <button
                 type="button"
-                className="flex items-center gap-1.5 p-1.5 sm:p-0 rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto rounded-lg hover:bg-slate-100 sm:hover:bg-transparent hover:text-slate-900 cursor-pointer"
                 title="Pengaturan"
+                aria-label="Pengaturan"
               >
                 <Settings className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 <span className="hidden sm:inline">Pengaturan</span>
@@ -452,7 +455,7 @@ export const SmartTutorPage = ({
               }}
               className="flex items-center gap-2 sm:gap-2.5"
             >
-              <div className="flex-1 min-w-0 h-11 px-3 sm:px-4 rounded-xl border border-slate-200 bg-white focus-within:border-[#2563EB] flex items-center gap-2">
+              <div className="flex-1 min-w-0 min-h-[44px] px-3 sm:px-4 rounded-xl border border-slate-200 bg-white focus-within:border-[#2563EB] flex items-center gap-2">
                 <input
                   type="text"
                   value={inputText}
@@ -470,7 +473,7 @@ export const SmartTutorPage = ({
                 <button
                   type="button"
                   aria-label="Input suara"
-                  className="text-slate-400 hover:text-slate-600 cursor-pointer shrink-0"
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer shrink-0 p-1"
                 >
                   <Mic className="w-4 h-4" />
                 </button>
@@ -478,7 +481,7 @@ export const SmartTutorPage = ({
 
               <button
                 type="submit"
-                className="h-11 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer"
+                className="min-h-[44px] px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
                 <span className="sm:hidden">Kirim</span>

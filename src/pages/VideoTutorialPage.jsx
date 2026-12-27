@@ -300,7 +300,7 @@ export const VideoTutorialPage = ({
             </p>
           </div>
 
-          <div className="w-full md:w-[320px] h-10 px-3.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-2 focus-within:border-[#2563EB]">
+          <div className="w-full md:w-[320px] h-11 sm:h-10 px-3.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-2 focus-within:border-[#2563EB]">
             <Search className="w-4 h-4 text-slate-400 shrink-0" />
             <input
               type="text"
@@ -322,7 +322,7 @@ export const VideoTutorialPage = ({
                 key={chip}
                 type="button"
                 onClick={() => setActiveChip(chip)}
-                className={`px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-slate-900 text-white'
                     : 'bg-white border border-slate-200/90 text-slate-700 hover:bg-slate-100'
@@ -658,12 +658,12 @@ export const VideoTutorialPage = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-white text-[11px] sm:text-[12px]">
-                <div className="flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center justify-between gap-2 text-white text-[11px] sm:text-[12px]">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
-                    className="hover:text-sky-300 cursor-pointer"
+                    className="hover:text-sky-300 cursor-pointer shrink-0"
                     aria-label={isPlaying ? 'Jeda' : 'Putar'}
                   >
                     {isPlaying ? (
@@ -674,7 +674,7 @@ export const VideoTutorialPage = ({
                   </button>
                   <button
                     type="button"
-                    className="hover:text-sky-300 cursor-pointer"
+                    className="hidden sm:inline-flex hover:text-sky-300 cursor-pointer shrink-0"
                     aria-label="Video berikutnya"
                     onClick={() => {
                       const idx = VIDEO_TUTORIALS.findIndex((v) => v.id === activeVideo.id);
@@ -684,10 +684,10 @@ export const VideoTutorialPage = ({
                   >
                     <SkipForward className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
-                  <button type="button" className="hover:text-sky-300 cursor-pointer" aria-label="Volume">
+                  <button type="button" className="hover:text-sky-300 cursor-pointer shrink-0" aria-label="Volume">
                     <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
-                  <span className="font-mono text-[10.5px] sm:text-[11.5px] text-slate-200">
+                  <span className="font-mono tabular-nums text-[10.5px] sm:text-[11.5px] text-slate-200 whitespace-nowrap">
                     {activeVideo.currentTimeLabel} / {activeVideo.durationLabel}
                   </span>
                 </div>
@@ -723,7 +723,7 @@ export const VideoTutorialPage = ({
               <button
                 type="button"
                 onClick={() => onToggleBookmark?.(activeVideo.linkedMaterialId || activeVideo.id)}
-                className={`col-span-2 sm:col-span-1 min-h-[40px] px-3.5 sm:px-4 py-2 rounded-lg border text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`col-span-2 sm:col-span-1 min-h-[44px] sm:min-h-[40px] px-3.5 sm:px-4 py-2 rounded-lg border text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   isFavorite
                     ? 'bg-[#2563EB] border-[#2563EB] text-white'
                     : 'bg-white border-[#2563EB] text-[#2563EB] hover:bg-blue-50'
@@ -737,7 +737,7 @@ export const VideoTutorialPage = ({
                 type="button"
                 onClick={handleDownloadVideo}
                 disabled={isDownloadingVideo}
-                className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-lg border text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
+                className={`min-h-[44px] sm:min-h-[40px] px-3 sm:px-4 py-2 rounded-lg border text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
                   downloadedVideoId === activeVideo.id
                     ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
                     : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -762,7 +762,7 @@ export const VideoTutorialPage = ({
               <button
                 type="button"
                 onClick={handleShare}
-                className="min-h-[40px] px-3 sm:px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] sm:min-h-[40px] px-3 sm:px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] sm:text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 {copiedShare ? (
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -778,7 +778,7 @@ export const VideoTutorialPage = ({
               onClick={() =>
                 onAskTutor(`Jelaskan poin penting dari video tutorial "${activeVideo.title}"`)
               }
-              className="w-full sm:w-auto min-h-[40px] px-5 py-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white text-[13px] font-semibold shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white text-[13px] font-semibold shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 fill-white/30" />
               <span>Tanya Smart Tutor AI</span>

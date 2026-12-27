@@ -320,7 +320,7 @@ export const KoleksiPage = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveFormatTab(tab.id)}
-                    className={`px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       isActive
                         ? 'bg-white border border-slate-200/90 shadow-xs font-bold text-slate-900'
                         : 'text-slate-600 hover:text-slate-900 font-medium'
@@ -344,12 +344,12 @@ export const KoleksiPage = ({
                 />
               </div>
 
-              <div className="h-10 sm:h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between sm:justify-start gap-1.5 text-[12.5px] shrink-0">
+              <div className="h-11 sm:h-9.5 px-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between sm:justify-start gap-1.5 text-[12.5px] shrink-0">
                 <span className="text-slate-500">Urutkan:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer flex-1 sm:flex-none text-right sm:text-left"
+                  className="bg-transparent text-base sm:text-[12.5px] font-semibold text-slate-800 focus:outline-none cursor-pointer flex-1 sm:flex-none text-right sm:text-left"
                 >
                   <option value="Terakhir Disimpan">Terakhir Disimpan</option>
                   <option value="Judul A-Z">Judul A-Z</option>
@@ -395,10 +395,10 @@ export const KoleksiPage = ({
                           e.stopPropagation();
                           onToggleBookmark(item.id);
                         }}
-                        className="absolute top-3 right-3 z-20 w-7 h-7 rounded-lg bg-white/95 hover:bg-white shadow-xs flex items-center justify-center cursor-pointer transition-transform hover:scale-105"
+                        className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-lg bg-white/95 hover:bg-white shadow-xs flex items-center justify-center cursor-pointer transition-transform hover:scale-105"
                       >
                         <Bookmark
-                          className={`w-3.5 h-3.5 ${
+                          className={`w-4 h-4 ${
                             isSaved
                               ? 'fill-[#2563EB] text-[#2563EB]'
                               : 'text-slate-400'

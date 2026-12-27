@@ -355,7 +355,7 @@ export const KatalogPage = ({
             onSubmit={(e) => e.preventDefault()}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
           >
-            <div className="flex-1 h-11 px-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center gap-2.5 focus-within:border-[#2563EB]">
+            <div className="flex-1 min-h-[44px] px-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center gap-2.5 focus-within:border-[#2563EB]">
               <Search className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 type="text"
@@ -369,14 +369,14 @@ export const KatalogPage = ({
             <div className="grid grid-cols-[auto_1fr] sm:flex items-center gap-2.5 shrink-0">
               <button
                 type="submit"
-                className="h-11 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors cursor-pointer"
               >
                 Cari
               </button>
               <button
                 type="button"
                 onClick={() => onAskTutor(searchInput.trim() || undefined)}
-                className="h-11 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-[0_4px_14px_rgba(99,102,241,0.3)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
+                className="min-h-[44px] px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] shadow-[0_4px_14px_rgba(99,102,241,0.3)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
               >
                 <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
                 <span className="truncate">Tanya Smart Tutor AI</span>
@@ -414,7 +414,7 @@ export const KatalogPage = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-700 focus:outline-none focus:border-[#2563EB] cursor-pointer"
+                className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-[13px] font-medium text-slate-700 focus:outline-none focus:border-[#2563EB] cursor-pointer"
               >
                 <option value="Terpopuler">Terpopuler</option>
                 <option value="Terbaru">Terbaru</option>

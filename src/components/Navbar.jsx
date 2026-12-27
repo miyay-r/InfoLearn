@@ -91,7 +91,7 @@ export const Navbar = ({
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="text-[18.5px] sm:text-[20px] font-extrabold tracking-tight text-[#1E3A8A] group-hover:text-[#2563EB] transition-colors">
+            <span className="font-display text-[18.5px] sm:text-[20px] font-extrabold tracking-[-0.025em] text-[#1E3A8A] group-hover:text-[#2563EB] transition-colors">
               InfoLearn
             </span>
           </button>
@@ -132,7 +132,7 @@ export const Navbar = ({
               setMobileSearchOpen((prev) => !prev);
             }}
             aria-label="Buka pencarian"
-            className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+            className="sm:hidden w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
           >
             {mobileSearchOpen ? <X className="w-[18px] h-[18px]" /> : <Search className="w-[18px] h-[18px]" />}
           </button>
@@ -146,7 +146,7 @@ export const Navbar = ({
                 setNotifOpen((prev) => !prev);
               }}
               aria-label="Notifikasi"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+              className="w-10 h-10 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
             >
               <Bell className="w-[18px] h-[18px]" />
             </button>
@@ -279,7 +279,7 @@ export const Navbar = ({
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
-              className={`flex items-center gap-1 text-[13px] whitespace-nowrap shrink-0 py-1.5 px-3 rounded-lg cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 min-h-[38px] text-[13px] whitespace-nowrap shrink-0 py-1.5 px-3 rounded-lg cursor-pointer transition-colors ${
                 isActive
                   ? 'text-[#2563EB] bg-blue-50 font-semibold'
                   : 'text-slate-600 hover:bg-slate-50 font-medium'

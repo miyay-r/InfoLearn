@@ -122,7 +122,7 @@ export const AdminLayout = ({
               </svg>
 
               <div className="min-w-0">
-                <div className="text-[14px] sm:text-[15.5px] font-extrabold tracking-tight text-slate-900 truncate">
+                <div className="font-display text-[14px] sm:text-[15.5px] font-extrabold tracking-[-0.02em] text-slate-900 truncate">
                   InfoLearn <span className="hidden sm:inline">— PANEL ADMIN / KURATOR</span>
                 </div>
                 <div className="text-[11px] sm:text-[11.5px] text-slate-500 truncate">
@@ -141,7 +141,7 @@ export const AdminLayout = ({
                 setMobileSearchOpen((prev) => !prev);
               }}
               aria-label="Cari data admin"
-              className="md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               {mobileSearchOpen ? (
                 <X className="w-[17px] h-[17px]" />
@@ -175,7 +175,7 @@ export const AdminLayout = ({
                   setMobileSearchOpen(false);
                   setNotifOpen((p) => !p);
                 }}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
               >
                 <Bell className="w-[17px] h-[17px]" />
               </button>

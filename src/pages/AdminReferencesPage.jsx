@@ -154,7 +154,7 @@ export const AdminReferencesPage = ({ globalSearch }) => {
             setMobileModalOpen(false);
             setEditingId(null);
           }}
-          className="xl:hidden w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+          className="xl:hidden w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -181,7 +181,7 @@ export const AdminReferencesPage = ({ globalSearch }) => {
         <select
           value={formFormat}
           onChange={(e) => setFormFormat(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 bg-white focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 bg-white focus:outline-none focus:border-[#2563EB]"
         >
           <option value="BUKU">Buku</option>
           <option value="JURNAL ILMIAH">Jurnal Ilmiah</option>
@@ -196,7 +196,7 @@ export const AdminReferencesPage = ({ globalSearch }) => {
         <select
           value={formCategory}
           onChange={(e) => setFormCategory(e.target.value)}
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-[12.5px] text-slate-800 bg-white focus:outline-none focus:border-[#2563EB]"
+          className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-[12.5px] text-slate-800 bg-white focus:outline-none focus:border-[#2563EB]"
         >
           <option value="Basis Data">Basis Data</option>
           <option value="AI & ML">AI &amp; ML</option>
@@ -340,7 +340,7 @@ export const AdminReferencesPage = ({ globalSearch }) => {
               <select
                 value={formatFilter}
                 onChange={(e) => setFormatFilter(e.target.value)}
-                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-base sm:text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
               >
                 <option value="Semua">Filter Format</option>
                 <option value="BUKU">Buku</option>
@@ -351,7 +351,7 @@ export const AdminReferencesPage = ({ globalSearch }) => {
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-2.5 sm:px-3 rounded-lg border border-slate-200 bg-white text-base sm:text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
               >
                 <option value="Semua">Filter Kategori</option>
                 <option value="Basis Data">Basis Data</option>

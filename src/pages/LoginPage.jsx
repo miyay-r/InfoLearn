@@ -190,7 +190,7 @@ export const LoginPage = ({
       />
 
       {/* Top Brand Header */}
-      <header className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between gap-3">
+      <header className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-7 flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <svg
             width="28"
@@ -223,12 +223,12 @@ export const LoginPage = ({
               strokeLinejoin="round"
             />
           </svg>
-          <span className="text-[19px] sm:text-[22px] font-extrabold tracking-tight text-[#1E3A8A]">
+          <span className="font-display text-[19px] sm:text-[22px] font-extrabold tracking-[-0.025em] text-[#1E3A8A]">
             InfoLearn
           </span>
         </div>
 
-        <span className="text-[11px] sm:text-[13px] font-medium text-slate-500 text-right leading-tight">
+        <span className="text-[10.5px] sm:text-[13px] font-medium text-slate-500 text-right leading-tight max-w-[148px] sm:max-w-none truncate">
           Repositori Literasi Informatika
         </span>
       </header>
@@ -255,17 +255,17 @@ export const LoginPage = ({
             <div className="grid grid-cols-3 gap-3.5 max-w-[540px]">
               <div className="bg-white rounded-2xl border border-slate-200/85 p-3.5 shadow-xs">
                 <BookOpen className="w-5 h-5 text-[#2563EB] mb-2" />
-                <div className="text-[16px] font-extrabold text-slate-900">1.248+</div>
+                <div className="font-display text-[17px] font-extrabold text-slate-900 tabular-nums">1.248+</div>
                 <div className="text-[12px] text-slate-500">Buku &amp; Jurnal</div>
               </div>
               <div className="bg-white rounded-2xl border border-slate-200/85 p-3.5 shadow-xs">
                 <Video className="w-5 h-5 text-[#EF4444] mb-2" />
-                <div className="text-[16px] font-extrabold text-slate-900">315+</div>
+                <div className="font-display text-[17px] font-extrabold text-slate-900 tabular-nums">315+</div>
                 <div className="text-[12px] text-slate-500">Video Tutorial</div>
               </div>
               <div className="bg-white rounded-2xl border border-slate-200/85 p-3.5 shadow-xs">
                 <Sparkles className="w-5 h-5 text-[#7C3AED] mb-2" />
-                <div className="text-[16px] font-extrabold text-slate-900">98,4%</div>
+                <div className="font-display text-[17px] font-extrabold text-slate-900 tabular-nums">98,4%</div>
                 <div className="text-[12px] text-slate-500">Akurasi AI</div>
               </div>
             </div>
@@ -297,17 +297,17 @@ export const LoginPage = ({
               {/* Top Gradient Accent Ribbon */}
               <div className="h-1.5 w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#6366F1]" />
 
-              <div className="p-6 sm:p-8 lg:p-9">
+              <div className="p-5 sm:p-8 lg:p-9">
                 {/* Card Header with Emblem */}
-                <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="flex items-start justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                       {isSignUpMode ? 'Registrasi Mahasiswa' : 'Portal Akses'}
                     </p>
-                    <h2 className="text-[23px] sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-tight mt-1">
+                    <h2 className="text-[22px] sm:text-[26px] font-extrabold text-slate-900 tracking-[-0.025em] leading-tight mt-1">
                       {isSignUpMode ? 'Daftar Akun Student' : 'Masuk ke InfoLearn'}
                     </h2>
-                    <p className="text-[13.5px] text-slate-500 mt-1.5 leading-relaxed">
+                    <p className="text-[13px] sm:text-[13.5px] text-slate-500 mt-1.5 leading-relaxed">
                       {isSignUpMode
                         ? 'Buat akun mahasiswa baru untuk mengakses repositori & video tutorial.'
                         : 'Pilih peran Anda dan masuk terlebih dahulu sebelum membuka beranda.'}
@@ -462,11 +462,7 @@ export const LoginPage = ({
                           setEmail(e.target.value);
                           if (errorMsg) setErrorMsg('');
                         }}
-                        placeholder={
-                          selectedRole === 'admin'
-                            ? 'Masukkan email admin Anda'
-                            : 'Masukkan email mahasiswa Anda'
-                        }
+                        placeholder="Masukkan email anda"
                         className="w-full bg-transparent text-base sm:text-[13.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
@@ -582,7 +578,7 @@ export const LoginPage = ({
                     ) : (
                       <>
                         <span>
-                          Masuk sebagai {selectedRole === 'admin' ? 'Admin / Kurator' : 'Student'}
+                          {selectedRole === 'admin' ? 'Masuk Admin' : 'Masuk Student'}
                         </span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                       </>

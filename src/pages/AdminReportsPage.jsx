@@ -40,7 +40,7 @@ export const AdminReportsPage = () => {
           <select
             value={period}
             onChange={(e) => setPeriod(e.target.value)}
-            className="w-full sm:w-auto min-w-0 h-10 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
+            className="w-full sm:w-auto min-w-0 h-11 sm:h-9.5 px-3 rounded-lg border border-slate-200 bg-white text-base sm:text-[12.5px] font-medium text-slate-700 focus:outline-none cursor-pointer"
           >
             <option value="01 Nov 2026 - 30 Nov 2026">
               Periode: 01 Nov 2026 - 30 Nov 2026
@@ -68,7 +68,7 @@ export const AdminReportsPage = () => {
             <span className="text-[13px] font-bold text-slate-800">Total Akses Referensi</span>
             <BookOpen className="w-4 h-4 text-slate-500" />
           </div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             14.280 Kali
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">65% Jurnal | 35% Buku</div>
@@ -79,7 +79,7 @@ export const AdminReportsPage = () => {
             <span className="text-[13px] font-bold text-slate-800">Total Putar Video</span>
             <PlaySquare className="w-4 h-4 text-slate-500" />
           </div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             3.420 Menit
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">Rata-rata 14,5 m / tonton</div>
@@ -90,7 +90,7 @@ export const AdminReportsPage = () => {
             <span className="text-[13px] font-bold text-slate-800">Akurasi Rekomendasi AI</span>
             <Sparkles className="w-4 h-4 text-slate-500" />
           </div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             98,4% Relevan
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">Berdasarkan umpan balik user</div>
@@ -101,7 +101,7 @@ export const AdminReportsPage = () => {
             <span className="text-[13px] font-bold text-slate-800">Pengguna Aktif Bulanan</span>
             <Users className="w-4 h-4 text-slate-500" />
           </div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             1.140 Mahasiswa
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">+18% dibanding bulan lalu</div>
@@ -136,7 +136,7 @@ export const AdminReportsPage = () => {
                         style={{ width: `${vidPct}%` }}
                       />
                     </div>
-                    <span className="text-[11.5px] sm:text-[12px] font-semibold text-slate-700 w-9 sm:w-10 text-right shrink-0">
+                    <span className="tabular-nums text-[11.5px] sm:text-[12px] font-semibold text-slate-700 w-9 sm:w-10 text-right shrink-0">
                       {item.total}
                     </span>
                   </div>

@@ -104,30 +104,30 @@ export const LiteraturePreviewModal = ({ material, onClose }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 sm:flex items-center gap-2 shrink-0">
+          <div className="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={handleDownloadPdf}
               disabled={isDownloading}
-              className="min-h-[40px] px-3 sm:px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 disabled:opacity-70 text-white text-[12.5px] sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[40px] px-2 sm:px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 disabled:opacity-70 text-white text-[12px] sm:text-[13px] font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               {isDownloading ? (
-                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin shrink-0" />
               ) : (
-                <Download className="w-4 h-4 shrink-0" />
+                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               )}
-              <span>{isDownloading ? 'Membuat...' : 'Unduh'}</span>
+              <span>{isDownloading ? 'Proses...' : 'Unduh'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleShareLink}
-              className="min-h-[40px] px-3 sm:px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[12.5px] sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[40px] px-2 sm:px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[12px] sm:text-[13px] font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               {copiedShare ? (
-                <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
               ) : (
-                <Share2 className="w-4 h-4 text-slate-600 shrink-0" />
+                <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600 shrink-0" />
               )}
               <span>{copiedShare ? 'Disalin' : 'Share'}</span>
             </button>
@@ -135,9 +135,9 @@ export const LiteraturePreviewModal = ({ material, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] px-3 sm:px-4 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[12.5px] sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[40px] px-2 sm:px-4 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[12px] sm:text-[13px] font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <X className="w-4 h-4 shrink-0" />
+              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>Exit</span>
             </button>
           </div>
@@ -155,7 +155,7 @@ export const LiteraturePreviewModal = ({ material, onClose }) => {
 
         {/* Scrollable PDF-Style Document Paper Preview */}
         <div className="flex-1 overflow-y-auto p-3 sm:p-6">
-          <article className="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden px-5 sm:px-10 py-7 sm:py-9 max-w-[720px] mx-auto">
+          <article className="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden px-4 sm:px-10 py-6 sm:py-9 max-w-[720px] mx-auto">
             {/* Top accent stripe */}
             <div className="absolute top-0 inset-x-0 h-1.5 bg-[#2563EB]" />
 

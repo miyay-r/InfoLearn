@@ -57,7 +57,7 @@ export const AdminDashboardPage = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
           <div className="text-[13px] font-bold text-slate-800">Total Referensi</div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             1.248 item
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">
@@ -67,7 +67,7 @@ export const AdminDashboardPage = () => {
 
         <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
           <div className="text-[13px] font-bold text-slate-800">Total Video Tutorial</div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             315 Video
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">+12 video baru minggu ini</div>
@@ -75,7 +75,7 @@ export const AdminDashboardPage = () => {
 
         <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
           <div className="text-[13px] font-bold text-slate-800">Sesi Smart Tutor AI</div>
-          <div className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
+          <div className="font-display tabular-nums text-[22px] sm:text-[26px] font-extrabold text-slate-900 mt-1">
             4.892 Sesi
           </div>
           <div className="text-[12px] text-slate-500 mt-1.5">Tingkat Relevansi: 98,4%</div>
@@ -108,7 +108,7 @@ export const AdminDashboardPage = () => {
             <select
               value={rangeFilter}
               onChange={(e) => setRangeFilter(e.target.value)}
-              className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-[12.5px] font-medium text-slate-700 focus:outline-none focus:border-[#2563EB] cursor-pointer"
+              className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-[12.5px] font-medium text-slate-700 focus:outline-none focus:border-[#2563EB] cursor-pointer"
             >
               <option value="30 Hari Terakhir">30 Hari Terakhir</option>
               <option value="7 Hari Terakhir">7 Hari Terakhir</option>

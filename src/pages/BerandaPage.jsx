@@ -55,10 +55,10 @@ export const BerandaPage = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left Copy & Search */}
             <div className="flex-1 max-w-[780px]">
-              <h1 className="text-[24px] sm:text-[30px] lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-[23px] sm:text-[30px] lg:text-[34px] font-extrabold text-slate-900 tracking-[-0.025em] leading-[1.2]">
                 Platform Belajar Informatika &amp; Repositori Literasi Cerdas
               </h1>
-              <p className="text-[14px] sm:text-[15.5px] text-slate-600 mt-2">
+              <p className="text-[14px] sm:text-[15.5px] text-slate-600 mt-2.5 leading-relaxed">
                 Akses ribuan literatur, jurnal, buku, dan video tutorial yang dibantu asisten AI interaktif.
               </p>
 
@@ -70,7 +70,7 @@ export const BerandaPage = ({
                 }}
                 className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3"
               >
-                <div className="flex-1 h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-white border border-slate-200/90 shadow-xs flex items-center gap-2.5 focus-within:border-[#2563EB] transition-colors">
+                <div className="flex-1 min-h-[44px] sm:h-12 px-3.5 sm:px-4 rounded-xl bg-white border border-slate-200/90 shadow-xs flex items-center gap-2.5 focus-within:border-[#2563EB] transition-colors">
                   <Search className="w-[18px] h-[18px] text-slate-400 shrink-0" />
                   <input
                     type="text"
@@ -84,7 +84,7 @@ export const BerandaPage = ({
                 <div className="grid grid-cols-[auto_1fr] sm:flex items-center gap-2.5 sm:gap-3 shrink-0">
                   <button
                     type="submit"
-                    className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-sm transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:h-12 px-5 sm:px-6 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-sm transition-colors cursor-pointer"
                   >
                     Cari
                   </button>
@@ -92,7 +92,7 @@ export const BerandaPage = ({
                   <button
                     type="button"
                     onClick={() => onAskTutor(heroQuery.trim() || undefined)}
-                    className="h-11 sm:h-12 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-[0_6px_18px_rgba(99,102,241,0.32)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
+                    className="min-h-[44px] sm:h-12 px-3.5 sm:px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#2563EB] hover:opacity-95 text-white font-semibold text-[13.5px] sm:text-[14px] shadow-[0_6px_18px_rgba(99,102,241,0.32)] flex items-center justify-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer min-w-0"
                   >
                     <Sparkles className="w-4 h-4 fill-white/30 shrink-0" />
                     <span className="truncate">Tanya Smart Tutor AI</span>
